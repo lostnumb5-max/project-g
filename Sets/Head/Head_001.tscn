@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bgav3nkmi3oi2"]
+
+[ext_resource type="Texture2D" uid="uid://8v44pugp8vxj" path="res://Sprites/Sets/F_001.png" id="1_a608w"]
+
+[node name="Head001" type="Sprite2D" unique_id=1411431656]
+clip_children = 2
+texture_filter = 1
+texture = ExtResource("1_a608w")
+region_enabled = true
+region_rect = Rect2(3, 2, 44, 22)
+
+[node name="Back" type="Sprite2D" parent="." unique_id=1722069421]
+clip_children = 2
+z_index = -2
+position = Vector2(-2, 5)
+texture = ExtResource("1_a608w")
+region_enabled = true
+region_rect = Rect2(2, 27, 42, 14)

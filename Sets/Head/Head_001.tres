@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Equipamento" format=3 uid="uid://bwlbd1glpc574"]
+
+[ext_resource type="Texture2D" uid="uid://y83bircugod" path="res://Sprites/Hair_Mask.png" id="1_fjrrk"]
+[ext_resource type="Script" uid="uid://dkv6qvwtltw78" path="res://Scripts/Equipamento.gd" id="1_jqicq"]
+[ext_resource type="Texture2D" uid="uid://8v44pugp8vxj" path="res://Sprites/Sets/F_001.png" id="3_ekv5n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0wkr"]
+atlas = ExtResource("3_ekv5n")
+region = Rect2(2, 27, 42, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvymm"]
+atlas = ExtResource("3_ekv5n")
+region = Rect2(3, 3, 44, 21)
+
+[resource]
+script = ExtResource("1_jqicq")
+id = "001"
+nome = "Chapéu da madame"
+tipo = 0
+textura_principal = SubResource("AtlasTexture_wvymm")
+textura_costas = SubResource("AtlasTexture_d0wkr")
+usa_recorte_cabelo = true
+mascara_recorte = ExtResource("1_fjrrk")
+metadata/_custom_type_script = "uid://dkv6qvwtltw78"

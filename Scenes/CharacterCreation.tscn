@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://ddaovk04rbn65"]
+
+[ext_resource type="PackedScene" uid="uid://bco8ylkt4lcvb" path="res://Scenes/Player_Character.tscn" id="1_17t2p"]
+[ext_resource type="Script" uid="uid://cipi4mj77fdwd" path="res://Scenes/character_creation.gd" id="1_jayhr"]
+[ext_resource type="Texture2D" uid="uid://c353opuf06j0r" path="res://icon.svg" id="3_p1kd1"]
+
+[node name="CharacterCreation" type="Node2D" unique_id=838240817]
+script = ExtResource("1_jayhr")
+
+[node name="CharacterRig" parent="." unique_id=1767929370 instance=ExtResource("1_17t2p")]
+position = Vector2(224, 383.99997)
+scale = Vector2(5, 5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=327227657]
+anchor_mode = 0
+limit_enabled = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1036223920]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1882730391]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BottomPanel" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=1270136632]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -109.0
+offset_top = -256.0
+offset_right = 19.333313
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.8000004, 1)
+alignment = 1
+
+[node name="BtnHead" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=1146279795]
+layout_mode = 2
+text = "Head Format"
+
+[node name="BtnCabelo" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=1501507839]
+layout_mode = 2
+text = "Hair"
+
+[node name="BtnOlhos" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=1875221969]
+layout_mode = 2
+text = "Eyes"
+
+[node name="BtnBoca" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=447645363]
+layout_mode = 2
+text = "Mouth"
+
+[node name="BtnSobrancelha" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=176399172]
+layout_mode = 2
+text = "Eyebrown"
+
+[node name="BtnNariz" type="Button" parent="CanvasLayer/UI/BottomPanel" unique_id=1581764002]
+layout_mode = 2
+text = "Nose"
+
+[node name="SetasContainer" type="Control" parent="CanvasLayer/UI" unique_id=424773018]
+visible = false
+anchors_preset = 0
+offset_left = 231.0
+offset_top = 444.0
+offset_right = 231.0
+offset_bottom = 444.0
+
+[node name="BtnEsquerda" type="Button" parent="CanvasLayer/UI/SetasContainer" unique_id=618855385]
+layout_mode = 0
+offset_left = -200.0
+offset_top = -65.0
+offset_right = -182.0
+offset_bottom = -34.0
+scale = Vector2(3.3599997, 3.3599997)
+text = "<"
+
+[node name="BtnDireita" type="Button" parent="CanvasLayer/UI/SetasContainer" unique_id=1523206283]
+layout_mode = 0
+offset_left = 160.0
+offset_top = -65.0
+offset_right = 178.0
+offset_bottom = -34.0
+scale = Vector2(3.3599997, 3.3599997)
+text = ">"
+
+[node name="CorContainer" type="Control" parent="CanvasLayer/UI" unique_id=1221407632]
+visible = false
+anchors_preset = 0
+offset_left = 462.0
+offset_top = 888.0
+offset_right = 462.0
+offset_bottom = 888.0
+
+[node name="BtnEsquerda" type="Button" parent="CanvasLayer/UI/CorContainer" unique_id=437966575]
+layout_mode = 0
+offset_left = -274.0
+offset_top = -333.0
+offset_right = -256.0
+offset_bottom = -302.0
+scale = Vector2(1.9999994, 1.9999994)
+text = "<"
+
+[node name="BtnDireita" type="Button" parent="CanvasLayer/UI/CorContainer" unique_id=1742705156]
+layout_mode = 0
+offset_left = -195.0
+offset_top = -333.0
+offset_right = -177.0
+offset_bottom = -302.0
+scale = Vector2(1.9999994, 1.9999994)
+text = ">"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI/CorContainer" unique_id=1564536487]
+position = Vector2(-217, -299)
+scale = Vector2(0.27999997, 0.27999997)
+texture = ExtResource("3_p1kd1")
+
+[node name="BtnFinalizar" type="Button" parent="CanvasLayer/UI" unique_id=1292953639]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -29.0
+offset_top = 9.0
+offset_right = 7.0
+offset_bottom = 40.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+text = "Ok
+"
+
+[node name="Panels" type="Control" parent="CanvasLayer/UI" unique_id=1304360149]
+anchors_preset = 0
+offset_right = 481.0
+offset_bottom = 853.0
+
+[node name="PanelGender" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=776225357]
+visible = false
+custom_minimum_size = Vector2(100, 50)
+layout_direction = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="BtnFemale" type="Button" parent="CanvasLayer/UI/Panels/PanelGender" unique_id=1844240667]
+layout_mode = 2
+text = "Lanfa"
+
+[node name="BtnMale" type="Button" parent="CanvasLayer/UI/Panels/PanelGender" unique_id=1915086265]
+layout_mode = 2
+text = "Elynn"
+
+[node name="PanelSkin" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=1753100076]
+visible = false
+custom_minimum_size = Vector2(100, 50)
+layout_direction = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="BtnSkinLeft" type="Button" parent="CanvasLayer/UI/Panels/PanelSkin" unique_id=237481662]
+layout_mode = 2
+text = "   <   "
+
+[node name="BtnSkinRight" type="Button" parent="CanvasLayer/UI/Panels/PanelSkin" unique_id=864299025]
+layout_mode = 2
+text = "   >   "
+
+[node name="PanelFace" type="VBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=388768902]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="Categorias" type="HBoxContainer" parent="CanvasLayer/UI/Panels/PanelFace" unique_id=105002655]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnOlhos" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/Categorias" unique_id=646515068]
+layout_mode = 2
+text = "Eyes"
+
+[node name="BtnBoca" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/Categorias" unique_id=429662267]
+layout_mode = 2
+text = "Mouth
+"
+
+[node name="BtnNariz" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/Categorias" unique_id=1535442967]
+layout_mode = 2
+text = "Nose"
+
+[node name="BtnSobrancelha" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/Categorias" unique_id=658794089]
+layout_mode = 2
+text = "Eyebrown"
+
+[node name="SetasFrames" type="HBoxContainer" parent="CanvasLayer/UI/Panels/PanelFace" unique_id=904979238]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnLeft" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/SetasFrames" unique_id=491284359]
+layout_mode = 2
+text = "   <   "
+
+[node name="BtnRight" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/SetasFrames" unique_id=647928123]
+layout_mode = 2
+text = "   >   "
+
+[node name="PanelHair" type="VBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=169138762]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="SetasFrames" type="HBoxContainer" parent="CanvasLayer/UI/Panels/PanelHair" unique_id=628279552]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnOlhos" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=614943755]
+layout_mode = 2
+text = "   <   "
+
+[node name="BtnBoca" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=1250749423]
+layout_mode = 2
+text = "    >   "
+
+[node name="SetasCor" type="HBoxContainer" parent="CanvasLayer/UI/Panels/PanelHair" unique_id=1570057194]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnLeft" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasCor" unique_id=6822187]
+layout_mode = 2
+text = "   <    "
+
+[node name="BtnRight" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasCor" unique_id=121872790]
+layout_mode = 2
+text = "    >   "
+
+[node name="PanelOutfit" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=1426632451]
+visible = false
+custom_minimum_size = Vector2(100, 50)
+layout_direction = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="BtnOutfit1" type="Button" parent="CanvasLayer/UI/Panels/PanelOutfit" unique_id=832933028]
+layout_mode = 2
+text = "Lanfa"
+
+[node name="BtnOutfit2" type="Button" parent="CanvasLayer/UI/Panels/PanelOutfit" unique_id=1465302451]
+layout_mode = 2
+text = "Elynn"
+
+[node name="BtnOutfit3" type="Button" parent="CanvasLayer/UI/Panels/PanelOutfit" unique_id=756329641]
+layout_mode = 2
+text = "Elynn"
+
+[node name="PanelName" type="VBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=1159952808]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 655.0
+offset_right = 318.66666
+offset_bottom = 731.0
+scale = Vector2(1.5, 1.5)
+alignment = 1
+
+[node name="LineEditName" type="LineEdit" parent="CanvasLayer/UI/Panels/PanelName" unique_id=1294014052]
+layout_mode = 2
+
+[node name="Navigation" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1237291878]
+layout_mode = 0
+offset_top = 772.0
+offset_right = 480.0
+offset_bottom = 848.0
+alignment = 1
+
+[node name="BtnPrev" type="Button" parent="CanvasLayer/UI/Navigation" unique_id=424458819]
+layout_mode = 2
+text = "< Return"
+
+[node name="BtnNext" type="Button" parent="CanvasLayer/UI/Navigation" unique_id=2079695088]
+layout_mode = 2
+text = "Confirm >"
+
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnHead" to="." method="_on_btn_head_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnCabelo" to="." method="_on_btn_cabelo_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnOlhos" to="." method="_on_btn_olhos_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnBoca" to="." method="_on_btn_boca_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnSobrancelha" to="." method="_on_btn_sobrancelha_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/BottomPanel/BtnNariz" to="." method="_on_btn_nariz_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/SetasContainer/BtnEsquerda" to="." method="_on_btn_esquerda_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/SetasContainer/BtnDireita" to="." method="_on_btn_direita_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/CorContainer/BtnEsquerda" to="." method="_on_btn_cor_esquerda_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/CorContainer/BtnDireita" to="." method="_on_btn_cor_direita_pressed"]
