@@ -15,6 +15,10 @@ run/main_scene="uid://ddaovk04rbn65"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameData="*uid://dkg5qmxrh010e"
+
 [display]
 
 window/size/viewport_width=480

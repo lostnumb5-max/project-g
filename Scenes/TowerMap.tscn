@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://daq8blufs28br"]
+
+[ext_resource type="Script" uid="uid://bg7hiw3twhjew" path="res://Scenes/TowerMap.gd" id="1_tv3wi"]
+
+[node name="TowerMap" type="Node2D" unique_id=2021653574]
+script = ExtResource("1_tv3wi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=720883952]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=543762208]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI" unique_id=391926022]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.9
+anchor_top = 1.975
+anchor_right = 2.025
+anchor_bottom = 1.975
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Titulo"
+metadata/_edit_use_anchors_ = true
+
+[node name="FloorList" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=352340063]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 51.0
+offset_right = 83.0
+offset_bottom = 91.0
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI" unique_id=423832703]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.7
+anchor_top = -1.0
+anchor_right = 9.625
+anchor_bottom = -0.15
+offset_left = 28.0
+offset_top = 51.0
+offset_right = 83.0
+offset_bottom = 82.0
+text = "Voltar"
+metadata/_edit_use_anchors_ = true

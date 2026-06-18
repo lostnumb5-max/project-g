@@ -213,6 +213,10 @@ text = "Nose"
 layout_mode = 2
 text = "Eyebrown"
 
+[node name="BtnCabeca" type="Button" parent="CanvasLayer/UI/Panels/PanelFace/Categorias" unique_id=689213838]
+layout_mode = 2
+text = "Eyebrown"
+
 [node name="SetasFrames" type="HBoxContainer" parent="CanvasLayer/UI/Panels/PanelFace" unique_id=904979238]
 layout_mode = 2
 alignment = 1
@@ -239,11 +243,11 @@ alignment = 1
 layout_mode = 2
 alignment = 1
 
-[node name="BtnOlhos" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=614943755]
+[node name="BtnLeft" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=614943755]
 layout_mode = 2
 text = "   <   "
 
-[node name="BtnBoca" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=1250749423]
+[node name="BtnRight" type="Button" parent="CanvasLayer/UI/Panels/PanelHair/SetasFrames" unique_id=1250749423]
 layout_mode = 2
 text = "    >   "
 
