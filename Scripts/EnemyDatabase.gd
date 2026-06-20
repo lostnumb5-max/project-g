@@ -124,6 +124,13 @@ func _create_battler(type_id: String, level: int) -> Battler:
 # ==========================================
 # UTILITÁRIOS
 # ==========================================
+func get_battles_per_floor(floor_num: int) -> int:
+	var count = 0
+	for key in FLOOR_DATA:
+		if int(key.split("_")[0]) == floor_num:
+			count += 1
+	return max(count, 1)
+
 func _weighted_shuffle(pool: Array) -> void:
 	# Ordena por peso aleatório ponderado
 	pool.sort_custom(func(a, b):

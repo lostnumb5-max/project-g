@@ -30,6 +30,11 @@ extends Node2D
 @onready var label_zone: Label          = $CanvasLayer/UI/LabelZone
 @onready var label_move_pts: Label      = $CanvasLayer/UI/LabelMovePoints
 
+# Overlay de resultado
+@onready var result_overlay: ColorRect  = $CanvasLayer/ResultOverlay
+@onready var label_result_text: Label   = $CanvasLayer/ResultOverlay/LabelResultText
+@onready var label_timer: Label         = $CanvasLayer/ResultOverlay/LabelTimer
+
 # ==========================================
 # VISUAL POR BLOCOS (PLACEHOLDER)
 # ==========================================
@@ -129,7 +134,12 @@ var join_window_active: bool = false
 var join_window_timer: float = 0.0
 const JOIN_WINDOW: float     = 0.5
 
-var battle_over: bool = false
+var battle_over: bool        = false
+
+# Resultado entre batalhas
+var showing_result: bool     = false
+var result_timer: float      = 0.0
+const RESULT_DURATION: float = 10.0
 
 # ==========================================
 # INICIALIZAÇÃO
@@ -138,6 +148,7 @@ func _ready():
 	_compute_zone_positions()
 	_setup_battlers()
 	_connect_buttons()
+	result_overlay.hide()
 	_update_ui()
 
 func _setup_battlers():
@@ -201,11 +212,22 @@ func _connect_buttons():
 # LOOP PRINCIPAL
 # ==========================================
 func _process(delta: float):
+	if showing_result:
+		result_timer -= delta
+		label_timer.text = "Fechando em %ds..." % ceili(result_timer)
+		if result_timer <= 0.0:
+			_dismiss_result()
+		queue_redraw()
+		return
 	if battle_over:
 		return
 	_update_action_bars(delta)
 	_update_ui()
 	queue_redraw()
+
+func _input(event: InputEvent):
+	if showing_result and event.is_pressed():
+		_dismiss_result()
 
 # ==========================================
 # BARRAS DE AÇÃO
@@ -532,13 +554,87 @@ func _check_battle_end():
 	var living_enemies = all_battlers.filter(func(b): return b.team == Battler.Team.ENEMY and b.hp > 0)
 	if living_enemies.is_empty():
 		battle_over = true
-		print("Vitória!")
-		GameData.highest_floor_unlocked += 1
-		GameData.save()
+		_show_result()
 		return
 	if player.hp <= 0:
 		battle_over = true
 		print("Derrota!")
+		# TODO: tela de derrota
+
+# ==========================================
+# RESULTADO E PROGRESSÃO DE ANDAR
+# ==========================================
+func _show_result():
+	var dead_enemies = all_battlers.filter(func(b): return b.team == Battler.Team.ENEMY)
+	var xp_total = 0
+	for e in dead_enemies:
+		xp_total += int(e.max_hp * 0.5 + e.attack)
+
+	var total    = EnemyDatabase.get_battles_per_floor(GameData.current_floor)
+	var done     = GameData.battles_won_on_floor + 1
+	var is_last  = done >= total
+
+	var lines = ["— Batalha %d/%d concluída! —\n" % [done, total]]
+	lines.append("EXP ganha: %d (sistema em breve)\n" % xp_total)
+	if is_last:
+		lines.append("Andar %d completo!" % GameData.current_floor)
+	else:
+		lines.append("Próxima batalha: %d/%d" % [done + 1, total])
+
+	label_result_text.text = "".join(lines)
+	result_overlay.show()
+	showing_result = true
+	result_timer   = RESULT_DURATION
+
+func _dismiss_result():
+	showing_result = false
+	result_overlay.hide()
+
+	var total = EnemyDatabase.get_battles_per_floor(GameData.current_floor)
+	GameData.battles_won_on_floor += 1
+
+	if GameData.battles_won_on_floor >= total:
+		_complete_floor()
+	else:
+		_start_next_sublevel()
+
+func _start_next_sublevel():
+	GameData.current_sublevel += 1
+
+	# Remove inimigos, mantém aliados com HP atual
+	all_battlers = all_battlers.filter(func(b): return b.team == Battler.Team.ALLY)
+
+	# Reseta estado de batalha dos aliados (mantém HP)
+	for b in all_battlers:
+		b.action_bar      = 0.0
+		b.is_acting       = false
+		b.bar_frozen      = false
+		b.is_waiting      = false
+		b.movement_points = 0
+
+	# Spawna novos inimigos
+	var spawned = EnemyDatabase.spawn_enemies(GameData.current_floor, GameData.current_sublevel)
+	all_battlers += spawned
+	_rebuild_zone_occupants()
+
+	battle_over        = false
+	join_window_active = false
+	print("Iniciando batalha %d/%d do andar %d" % [
+		GameData.current_sublevel,
+		EnemyDatabase.get_battles_per_floor(GameData.current_floor),
+		GameData.current_floor
+	])
+
+func _complete_floor():
+	GameData.highest_floor_unlocked = max(
+		GameData.highest_floor_unlocked,
+		GameData.current_floor + 1
+	)
+	GameData.battles_won_on_floor = 0
+	GameData.current_sublevel     = 1
+	GameData.save()
+	print("Andar %d completo! Voltando ao mapa." % GameData.current_floor)
+	get_tree().change_scene_to_file("res://Scenes/CityMap.tscn")
 
 # ==========================================
 # UI

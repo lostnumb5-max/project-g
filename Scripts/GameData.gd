@@ -23,8 +23,9 @@ var outfit_id: String = ""
 
 # Progresso do jogo
 var highest_floor_unlocked: int = 1
-var current_floor: int    = 1
-var current_sublevel: int = 1
+var current_floor: int          = 1
+var current_sublevel: int       = 1
+var battles_won_on_floor: int   = 0
 
 # ==========================================
 # SALVAR E CARREGAR
