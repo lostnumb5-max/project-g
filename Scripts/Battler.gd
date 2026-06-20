@@ -39,3 +39,17 @@ var bar_frozen: bool       = false
 
 # Ponto de movimento (0 ou 1, nunca acumula)
 var movement_points: int   = 0
+
+# Estado de espera (barra cheia sem alvo)
+var is_waiting: bool   = false
+var wait_timer: float  = 0.0
+const WAIT_DURATION    = 5.0
+
+# ==========================================
+# PERSONALIDADE (-100 a +100)
+# ==========================================
+var arraigo: int  = 0   # Fixação de posição:  -100 Estático      / +100 Fluido
+var postura: int  = 0   # Vocação de fileira:  -100 Retaguardista  / +100 Vanguardista
+var mira: int     = 0   # Prioridade de alvo:  -100 Frontal        / +100 Perfurante
+var coesao: int   = 0   # Aproveitamento área: -100 Disperso       / +100 Coeso
+var tatica: int   = 0   # Tática de efeitos:   -100 Destruidor     / +100 Estrategista

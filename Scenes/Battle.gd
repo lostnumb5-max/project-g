@@ -31,6 +31,92 @@ extends Node2D
 @onready var label_move_pts: Label      = $CanvasLayer/UI/LabelMovePoints
 
 # ==========================================
+# VISUAL POR BLOCOS (PLACEHOLDER)
+# ==========================================
+var zone_positions: Dictionary = {}
+const ZONE_SIZE    = Vector2(130, 70)
+const BATTLER_SIZE = Vector2(48, 48)
+
+const ZONE_COLOR_ALLY   = Color(0.20, 0.35, 0.70, 0.45)
+const ZONE_COLOR_ENEMY  = Color(0.70, 0.20, 0.20, 0.45)
+const ZONE_COLOR_CENTER = Color(0.50, 0.50, 0.50, 0.45)
+const ZONE_BORDER       = Color(1.0, 1.0, 1.0, 0.6)
+
+func _compute_zone_positions():
+	var vp    = get_viewport_rect().size
+	var cx    = vp.x / 2.0
+	var sx    = vp.x * 0.28  # distância horizontal dos lados
+
+	zone_positions = {
+		Battler.ZoneID.ENEMY_BACK:  Vector2(cx,      vp.y * 0.08),
+		Battler.ZoneID.ENEMY_LEFT:  Vector2(cx - sx, vp.y * 0.20),
+		Battler.ZoneID.ENEMY_RIGHT: Vector2(cx + sx, vp.y * 0.20),
+		Battler.ZoneID.ENEMY_FRONT: Vector2(cx,      vp.y * 0.32),
+		Battler.ZoneID.CENTER:      Vector2(cx,      vp.y * 0.44),
+		Battler.ZoneID.ALLY_FRONT:  Vector2(cx,      vp.y * 0.56),
+		Battler.ZoneID.ALLY_LEFT:   Vector2(cx - sx, vp.y * 0.68),
+		Battler.ZoneID.ALLY_RIGHT:  Vector2(cx + sx, vp.y * 0.68),
+		Battler.ZoneID.ALLY_BACK:   Vector2(cx,      vp.y * 0.80),
+	}
+
+func _draw():
+	var font = ThemeDB.fallback_font
+
+	# Desenha as zonas
+	for zone_id in zone_positions:
+		var pos  = zone_positions[zone_id]
+		var rect = Rect2(pos - ZONE_SIZE / 2.0, ZONE_SIZE)
+
+		var fill: Color
+		if zone_id == Battler.ZoneID.CENTER:
+			fill = ZONE_COLOR_CENTER
+		elif zone_id in [Battler.ZoneID.ALLY_BACK, Battler.ZoneID.ALLY_LEFT,
+						 Battler.ZoneID.ALLY_RIGHT, Battler.ZoneID.ALLY_FRONT]:
+			fill = ZONE_COLOR_ALLY
+		else:
+			fill = ZONE_COLOR_ENEMY
+
+		draw_rect(rect, fill)
+		draw_rect(rect, ZONE_BORDER, false, 2.0)
+		draw_string(font, pos + Vector2(-ZONE_SIZE.x / 2.0 + 4, -6),
+					_zone_name(zone_id), HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+
+	# Desenha os combatentes como blocos
+	for b in all_battlers:
+		if b.hp <= 0:
+			continue
+		var pos = zone_positions.get(b.zone, Vector2.ZERO)
+
+		# Offset para múltiplos na mesma zona
+		var occupants = zone_occupants.get(b.zone, [])
+		var idx = occupants.find(b)
+		var offset = Vector2((idx - (occupants.size() - 1) / 2.0) * (BATTLER_SIZE.x + 4), 0)
+		pos += offset
+
+		var color: Color
+		if b == player:
+			color = Color.CORNFLOWER_BLUE
+		elif b.team == Battler.Team.ALLY:
+			color = Color.MEDIUM_SEA_GREEN
+		else:
+			color = Color.TOMATO
+
+		var rect = Rect2(pos - BATTLER_SIZE / 2.0, BATTLER_SIZE)
+		draw_rect(rect, color)
+		draw_rect(rect, Color.WHITE, false, 2.0)
+
+		# Nome
+		draw_string(font, pos + Vector2(-BATTLER_SIZE.x / 2.0, -BATTLER_SIZE.y / 2.0 - 4),
+					b.char_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+
+		# Barra de HP
+		var hp_ratio  = float(b.hp) / float(b.max_hp)
+		var bar_y     = pos.y + BATTLER_SIZE.y / 2.0 + 4
+		var bar_left  = pos.x - BATTLER_SIZE.x / 2.0
+		draw_rect(Rect2(Vector2(bar_left, bar_y), Vector2(BATTLER_SIZE.x, 5)), Color.DARK_RED)
+		draw_rect(Rect2(Vector2(bar_left, bar_y), Vector2(BATTLER_SIZE.x * hp_ratio, 5)), Color.LIME_GREEN)
+
+# ==========================================
 # ESTADO DA BATALHA
 # ==========================================
 var player: Battler
@@ -50,6 +136,7 @@ var battle_over: bool = false
 # INICIALIZAÇÃO
 # ==========================================
 func _ready():
+	_compute_zone_positions()
 	_setup_battlers()
 	_connect_buttons()
 	_update_ui()
@@ -65,6 +152,38 @@ func _setup_battlers():
 	player.zone         = Battler.ZoneID.ALLY_BACK
 	player.weapon_range = "short"
 
+	# Kael: guerreiro de vanguarda, rígido, ataca a linha frontal
+	var kael            = Battler.new()
+	kael.char_name      = "Kael"
+	kael.team           = Battler.Team.ALLY
+	kael.hp             = 120
+	kael.max_hp         = 120
+	kael.attack         = 18
+	kael.action_speed   = 0.28
+	kael.zone           = Battler.ZoneID.ALLY_LEFT
+	kael.weapon_range   = "short"
+	kael.postura        = 70    # quer ficar na frente
+	kael.arraigo        = -40   # rígido, volta para posição preferida
+	kael.mira           = -60   # foca na linha frontal inimiga
+	kael.coesao         = 10
+	kael.tatica         = -60   # destruidor puro
+
+	# Lyra: arqueira de retaguarda, fluida, perfura até a linha de trás
+	var lyra            = Battler.new()
+	lyra.char_name      = "Lyra"
+	lyra.team           = Battler.Team.ALLY
+	lyra.hp             = 70
+	lyra.max_hp         = 70
+	lyra.attack         = 22
+	lyra.action_speed   = 0.22
+	lyra.zone           = Battler.ZoneID.ALLY_RIGHT
+	lyra.weapon_range   = "long"
+	lyra.postura        = -60   # prefere ficar na retaguarda
+	lyra.arraigo        = 40    # fluida, reposiciona para otimizar
+	lyra.mira           = 70    # mira na linha de trás inimiga
+	lyra.coesao         = 20
+	lyra.tatica         = 10
+
 	enemy               = Battler.new()
 	enemy.char_name     = "Goblin"
 	enemy.team          = Battler.Team.ENEMY
@@ -74,8 +193,13 @@ func _setup_battlers():
 	enemy.action_speed  = 0.25
 	enemy.zone          = Battler.ZoneID.ENEMY_BACK
 	enemy.weapon_range  = "short"
+	enemy.postura       = 60    # quer avançar
+	enemy.arraigo       = -20
+	enemy.mira          = -40   # foca na frente aliada
+	enemy.coesao        = 0
+	enemy.tatica        = -50
 
-	all_battlers = [player, enemy]
+	all_battlers = [player, kael, lyra, enemy]
 	_rebuild_zone_occupants()
 
 func _connect_buttons():
@@ -93,35 +217,47 @@ func _process(delta: float):
 		return
 	_update_action_bars(delta)
 	_update_ui()
+	queue_redraw()
 
 # ==========================================
 # BARRAS DE AÇÃO
 # ==========================================
 func _update_action_bars(delta: float):
+	# Contagem regressiva de quem está esperando alvo
+	for b in all_battlers:
+		if b.is_waiting:
+			b.wait_timer -= delta
+			if b.wait_timer <= 0.0:
+				b.is_waiting  = false
+				b.action_bar  = 0.0
+				print("%s perdeu a vez (sem alvo no tempo limite)." % b.char_name)
+
 	if join_window_active:
 		join_window_timer -= delta
 		for b in all_battlers:
-			if b.is_acting or b.bar_frozen:
+			if b.is_acting or b.bar_frozen or b.is_waiting:
 				continue
-			b.action_bar += b.action_speed * delta
-			if b.action_bar >= 1.0:
-				b.action_bar = 1.0
-				b.is_acting  = true
+			if b.action_bar < 1.0:
+				b.action_bar += b.action_speed * delta
+				if b.action_bar >= 1.0:
+					b.action_bar = 1.0
+					b.is_acting  = true
 		if join_window_timer <= 0.0:
 			join_window_active = false
 			_resolve_actions()
 		return
 
 	for b in all_battlers:
-		if b.is_acting or b.bar_frozen:
+		if b.is_acting or b.bar_frozen or b.is_waiting:
 			continue
-		b.action_bar += b.action_speed * delta
-		if b.action_bar >= 1.0:
-			b.action_bar = 1.0
-			b.is_acting  = true
-			if not join_window_active:
-				join_window_active = true
-				join_window_timer  = JOIN_WINDOW
+		if b.action_bar < 1.0:
+			b.action_bar += b.action_speed * delta
+			if b.action_bar >= 1.0:
+				b.action_bar = 1.0
+				b.is_acting  = true
+				if not join_window_active:
+					join_window_active = true
+					join_window_timer  = JOIN_WINDOW
 
 # ==========================================
 # RESOLUÇÃO DE AÇÕES
@@ -133,30 +269,37 @@ func _resolve_actions():
 
 	var acting: Array = all_battlers.filter(func(b): return b.is_acting)
 
-	for attacker in acting:
-		var targets = _get_attackable_zones(attacker)
-		if targets.is_empty():
-			print("%s não tem alvo alcançável!" % attacker.char_name)
-			continue
-		# Ataca a primeira zona alcançável com inimigos
-		var target_zone = targets[0]
-		var enemies_in_zone = zone_occupants.get(target_zone, []).filter(
-			func(b): return b.hp > 0
-		)
-		for target in enemies_in_zone:
-			_apply_damage(attacker, target)
-
+	# 1. Dar ponto de movimento a todos que agiram
 	for b in acting:
-		b.is_acting       = false
-		b.action_bar      = 0.0
-		b.movement_points = min(b.movement_points + 1, 1)  # ganha 1 ponto, máximo 1
+		b.movement_points = min(b.movement_points + 1, 1)
+		b.is_acting = false
+
+	# 2. IA de movimento para aliados e inimigos (não o jogador)
+	for b in acting:
+		if b == player:
+			continue
+		_run_ai_movement(b)
+
+	_rebuild_zone_occupants()
+
+	# 3. Executar ataques
+	for b in acting:
+		var zones = _get_attackable_zones(b)
+		if zones.is_empty():
+			b.is_waiting = true
+			b.wait_timer = Battler.WAIT_DURATION
+			continue
+
+		var target_zone = _get_ai_target_zone(b, zones) if b != player else zones[0]
+		var targets_in_zone = zone_occupants.get(target_zone, []).filter(
+			func(t): return t.hp > 0
+		)
+		for target in targets_in_zone:
+			_apply_damage(b, target)
+		b.action_bar = 0.0
 
 	for b in all_battlers:
 		b.bar_frozen = false
-
-	# IA inimiga: usa ponto de movimento para avançar
-	if enemy.movement_points > 0 and enemy.hp > 0:
-		_try_move(enemy, "up")
 
 	_check_battle_end()
 
@@ -169,6 +312,106 @@ func _apply_damage(attacker: Battler, target: Battler):
 	])
 
 # ==========================================
+# IA DE PERSONALIDADE
+# ==========================================
+func _run_ai_movement(battler: Battler):
+	if battler.movement_points <= 0:
+		return
+
+	var preferred = _get_preferred_zone(battler)
+	var has_targets = not _get_attackable_zones(battler).is_empty()
+
+	# Fluido sem alvo: avança para entrar em alcance
+	if battler.arraigo > 30 and not has_targets:
+		_ai_move(battler, "up")
+		return
+
+	# Rígido ou sem alvo: tenta retornar à zona preferida
+	if battler.arraigo < -30 or not has_targets:
+		if battler.zone != preferred:
+			_ai_move(battler, _zone_to_direction(preferred))
+		return
+
+	# Tem alvo mas quer perfurar linha de trás: avança para ganhar alcance
+	if battler.mira > 50 and _get_attacker_layer(battler.zone) > 1:
+		_ai_move(battler, "up")
+
+func _get_preferred_zone(battler: Battler) -> int:
+	# Postura define a linha preferida
+	var preferred: int
+	if battler.postura < -33:
+		preferred = Battler.ZoneID.ALLY_BACK if battler.team == Battler.Team.ALLY \
+					else Battler.ZoneID.ENEMY_BACK
+	elif battler.postura > 33:
+		preferred = Battler.ZoneID.ALLY_FRONT if battler.team == Battler.Team.ALLY \
+					else Battler.ZoneID.ENEMY_FRONT
+	else:
+		preferred = Battler.ZoneID.ALLY_LEFT if battler.team == Battler.Team.ALLY \
+					else Battler.ZoneID.ENEMY_LEFT
+
+	# Coesão alta: tenta ficar na mesma zona do jogador
+	if battler.team == Battler.Team.ALLY and battler.coesao > 50:
+		var ally_zones = [Battler.ZoneID.ALLY_BACK, Battler.ZoneID.ALLY_LEFT,
+						  Battler.ZoneID.ALLY_RIGHT, Battler.ZoneID.ALLY_FRONT]
+		if player.zone in ally_zones:
+			preferred = player.zone
+
+	# Coesão baixa: evita a zona do jogador
+	if battler.team == Battler.Team.ALLY and battler.coesao < -50:
+		if preferred == player.zone:
+			preferred = Battler.ZoneID.ALLY_RIGHT if preferred != Battler.ZoneID.ALLY_RIGHT \
+						else Battler.ZoneID.ALLY_LEFT
+
+	return preferred
+
+func _get_ai_target_zone(attacker: Battler, zones: Array) -> int:
+	if zones.is_empty():
+		return -1
+
+	var back_z  = Battler.ZoneID.ENEMY_BACK  if attacker.team == Battler.Team.ALLY \
+				  else Battler.ZoneID.ALLY_BACK
+	var front_z = Battler.ZoneID.ENEMY_FRONT if attacker.team == Battler.Team.ALLY \
+				  else Battler.ZoneID.ALLY_FRONT
+
+	if attacker.mira < -33:
+		# Frontal: prefere zona da frente inimiga
+		return front_z if zones.has(front_z) else zones[0]
+
+	if attacker.mira > 33:
+		# Perfurante: prefere zona de trás inimiga
+		return back_z if zones.has(back_z) else zones.back()
+
+	# Oportunista: alvo com menos HP
+	var best_zone = zones[0]
+	var lowest_hp = 999999
+	for z in zones:
+		for b in zone_occupants.get(z, []):
+			if b.hp > 0 and b.hp < lowest_hp:
+				lowest_hp = b.hp
+				best_zone = z
+	return best_zone
+
+func _zone_to_direction(target_zone: int) -> String:
+	match target_zone:
+		Battler.ZoneID.ALLY_FRONT,  Battler.ZoneID.ENEMY_FRONT: return "up"
+		Battler.ZoneID.ALLY_BACK,   Battler.ZoneID.ENEMY_BACK:  return "down"
+		Battler.ZoneID.ALLY_LEFT,   Battler.ZoneID.ENEMY_LEFT:  return "left"
+		Battler.ZoneID.ALLY_RIGHT,  Battler.ZoneID.ENEMY_RIGHT: return "right"
+	return ""
+
+# Move de IA sem trigger de join window
+func _ai_move(battler: Battler, direction: String):
+	if battler.movement_points <= 0:
+		return
+	var destination = _get_move_destination(battler.zone, direction)
+	if destination == -1:
+		return
+	battler.zone            = destination
+	battler.movement_points -= 1
+	_rebuild_zone_occupants()
+	print("%s moveu para %s" % [battler.char_name, _zone_name(destination)])
+
+# ==========================================
 # MOVIMENTAÇÃO
 # ==========================================
 func _try_move(battler: Battler, direction: String):
@@ -179,55 +422,45 @@ func _try_move(battler: Battler, direction: String):
 	if destination == -1:
 		return
 
-	battler.zone           = destination
+	battler.zone            = destination
 	battler.movement_points -= 1
 	_rebuild_zone_occupants()
 	print("%s moveu para %s" % [battler.char_name, _zone_name(destination)])
 
+	# Se estava esperando e agora tem alcance, dispara o ataque imediatamente
+	if battler.is_waiting and not _get_attackable_zones(battler).is_empty():
+		battler.is_waiting = false
+		battler.is_acting  = true
+		if not join_window_active:
+			join_window_active = true
+			join_window_timer  = JOIN_WINDOW
+
 func _get_move_destination(from_zone: int, direction: String) -> int:
-	match from_zone:
-		Battler.ZoneID.ALLY_BACK:
-			match direction:
-				"up":    return Battler.ZoneID.ALLY_LEFT
-				"left":  return Battler.ZoneID.ALLY_LEFT
-				"right": return Battler.ZoneID.ALLY_RIGHT
-		Battler.ZoneID.ALLY_LEFT:
-			match direction:
-				"up":    return Battler.ZoneID.ALLY_FRONT
-				"down":  return Battler.ZoneID.ALLY_BACK
-				"right": return Battler.ZoneID.ALLY_RIGHT
-		Battler.ZoneID.ALLY_RIGHT:
-			match direction:
-				"up":    return Battler.ZoneID.ALLY_FRONT
-				"down":  return Battler.ZoneID.ALLY_BACK
-				"left":  return Battler.ZoneID.ALLY_LEFT
-		Battler.ZoneID.ALLY_FRONT:
-			match direction:
-				"down":  return Battler.ZoneID.ALLY_LEFT
-				"left":  return Battler.ZoneID.ALLY_LEFT
-				"right": return Battler.ZoneID.ALLY_RIGHT
-		# Inimigo — direções espelhadas (up = avançar = ir para frente aliada)
-		Battler.ZoneID.ENEMY_BACK:
-			match direction:
-				"up":    return Battler.ZoneID.ENEMY_LEFT
-				"left":  return Battler.ZoneID.ENEMY_LEFT
-				"right": return Battler.ZoneID.ENEMY_RIGHT
-		Battler.ZoneID.ENEMY_LEFT:
-			match direction:
-				"up":    return Battler.ZoneID.ENEMY_FRONT
-				"down":  return Battler.ZoneID.ENEMY_BACK
-				"right": return Battler.ZoneID.ENEMY_RIGHT
-		Battler.ZoneID.ENEMY_RIGHT:
-			match direction:
-				"up":    return Battler.ZoneID.ENEMY_FRONT
-				"down":  return Battler.ZoneID.ENEMY_BACK
-				"left":  return Battler.ZoneID.ENEMY_LEFT
-		Battler.ZoneID.ENEMY_FRONT:
-			match direction:
-				"down":  return Battler.ZoneID.ENEMY_LEFT
-				"left":  return Battler.ZoneID.ENEMY_LEFT
-				"right": return Battler.ZoneID.ENEMY_RIGHT
-	return -1
+	var is_ally = from_zone in [
+		Battler.ZoneID.ALLY_BACK, Battler.ZoneID.ALLY_LEFT,
+		Battler.ZoneID.ALLY_RIGHT, Battler.ZoneID.ALLY_FRONT
+	]
+
+	var dest: int
+	if is_ally:
+		match direction:
+			"up":    dest = Battler.ZoneID.ALLY_FRONT
+			"down":  dest = Battler.ZoneID.ALLY_BACK
+			"left":  dest = Battler.ZoneID.ALLY_LEFT
+			"right": dest = Battler.ZoneID.ALLY_RIGHT
+			_:       return -1
+	else:
+		match direction:
+			"up":    dest = Battler.ZoneID.ENEMY_FRONT
+			"down":  dest = Battler.ZoneID.ENEMY_BACK
+			"left":  dest = Battler.ZoneID.ENEMY_LEFT
+			"right": dest = Battler.ZoneID.ENEMY_RIGHT
+			_:       return -1
+
+	# Não move se já está na zona destino
+	if dest == from_zone:
+		return -1
+	return dest
 
 # ==========================================
 # SISTEMA DE ALCANCE E ESCUDO
