@@ -120,7 +120,6 @@ func _draw():
 # ESTADO DA BATALHA
 # ==========================================
 var player: Battler
-var enemy: Battler
 var all_battlers: Array = []
 
 # Mapa de ocupação: ZoneID -> Array[Battler]
@@ -152,7 +151,6 @@ func _setup_battlers():
 	player.zone         = Battler.ZoneID.ALLY_BACK
 	player.weapon_range = "short"
 
-	# Kael: guerreiro de vanguarda, rígido, ataca a linha frontal
 	var kael            = Battler.new()
 	kael.char_name      = "Kael"
 	kael.team           = Battler.Team.ALLY
@@ -162,13 +160,12 @@ func _setup_battlers():
 	kael.action_speed   = 0.28
 	kael.zone           = Battler.ZoneID.ALLY_LEFT
 	kael.weapon_range   = "short"
-	kael.postura        = 70    # quer ficar na frente
-	kael.arraigo        = -40   # rígido, volta para posição preferida
-	kael.mira           = -60   # foca na linha frontal inimiga
+	kael.postura        = 70
+	kael.arraigo        = -40
+	kael.mira           = -60
 	kael.coesao         = 10
-	kael.tatica         = -60   # destruidor puro
+	kael.tatica         = -60
 
-	# Lyra: arqueira de retaguarda, fluida, perfura até a linha de trás
 	var lyra            = Battler.new()
 	lyra.char_name      = "Lyra"
 	lyra.team           = Battler.Team.ALLY
@@ -178,29 +175,20 @@ func _setup_battlers():
 	lyra.action_speed   = 0.22
 	lyra.zone           = Battler.ZoneID.ALLY_RIGHT
 	lyra.weapon_range   = "long"
-	lyra.postura        = -60   # prefere ficar na retaguarda
-	lyra.arraigo        = 40    # fluida, reposiciona para otimizar
-	lyra.mira           = 70    # mira na linha de trás inimiga
+	lyra.postura        = -60
+	lyra.arraigo        = 40
+	lyra.mira           = 70
 	lyra.coesao         = 20
 	lyra.tatica         = 10
 
-	enemy               = Battler.new()
-	enemy.char_name     = "Goblin"
-	enemy.team          = Battler.Team.ENEMY
-	enemy.hp            = 60
-	enemy.max_hp        = 60
-	enemy.attack        = 10
-	enemy.action_speed  = 0.25
-	enemy.zone          = Battler.ZoneID.ENEMY_BACK
-	enemy.weapon_range  = "short"
-	enemy.postura       = 60    # quer avançar
-	enemy.arraigo       = -20
-	enemy.mira          = -40   # foca na frente aliada
-	enemy.coesao        = 0
-	enemy.tatica        = -50
+	# Inimigos sorteados pelo banco de dados
+	var spawned = EnemyDatabase.spawn_enemies(GameData.current_floor, GameData.current_sublevel)
 
-	all_battlers = [player, kael, lyra, enemy]
+	all_battlers = [player, kael, lyra] + spawned
 	_rebuild_zone_occupants()
+	print("Batalha %d-%d: %d inimigo(s) spawnado(s)" % [
+		GameData.current_floor, GameData.current_sublevel, spawned.size()
+	])
 
 func _connect_buttons():
 	btn_attack.pressed.connect(_on_attack_pressed)
@@ -541,7 +529,8 @@ func _rebuild_zone_occupants():
 # CONDIÇÃO DE FIM
 # ==========================================
 func _check_battle_end():
-	if enemy.hp <= 0:
+	var living_enemies = all_battlers.filter(func(b): return b.team == Battler.Team.ENEMY and b.hp > 0)
+	if living_enemies.is_empty():
 		battle_over = true
 		print("Vitória!")
 		GameData.highest_floor_unlocked += 1
@@ -559,7 +548,8 @@ func _on_attack_pressed():
 
 func _update_ui():
 	label_player_hp.text  = "%s  HP: %d/%d" % [player.char_name, player.hp, player.max_hp]
-	label_enemy_hp.text   = "%s  HP: %d/%d" % [enemy.char_name,  enemy.hp,  enemy.max_hp]
+	var enemies = all_battlers.filter(func(b): return b.team == Battler.Team.ENEMY and b.hp > 0)
+	label_enemy_hp.text   = "Inimigos vivos: %d" % enemies.size()
 	action_bar_ui.value   = player.action_bar * 100.0
 	label_action_pts.text = "Ação: PRONTO" if player.is_acting else "Ação: —"
 	label_zone.text       = "Zona: " + _zone_name(player.zone)
