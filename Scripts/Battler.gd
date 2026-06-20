@@ -29,7 +29,13 @@ var attack: int         = 20
 var action_speed: float = 0.3  # quanto a barra avança por segundo (1.0 = barra cheia)
 var zone: ZoneID        = ZoneID.ALLY_BACK
 
+# Alcance de arma: "short" (espada/adaga) ou "long" (arco)
+var weapon_range: String = "short"
+
 # Estado da barra de ação
-var action_bar: float  = 0.0   # 0.0 a 1.0
-var is_acting: bool    = false  # está avançando para o centro agora
-var bar_frozen: bool   = false  # barra pausada durante resolução
+var action_bar: float      = 0.0  # 0.0 a 1.0
+var is_acting: bool        = false
+var bar_frozen: bool       = false
+
+# Ponto de movimento (0 ou 1, nunca acumula)
+var movement_points: int   = 0
