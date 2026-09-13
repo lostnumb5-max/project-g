@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://daq8blufs28br"]
+
+[ext_resource type="Script" uid="uid://bg7hiw3twhjew" path="res://Scenes/TowerMap.gd" id="1_tv3wi"]
+
+[node name="TowerMap" type="Node2D"]
+script = ExtResource("1_tv3wi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI"]
+text = "Torre dos Caçadores"
+theme_override_font_sizes/font_size = 18
+
+[node name="LabelPoder" type="Label" parent="CanvasLayer/UI"]
+text = "Poder do esquadrão: —"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/UI"]
+size_flags_vertical = 3
+
+[node name="FloorList" type="VBoxContainer" parent="CanvasLayer/UI/ScrollContainer"]
+size_flags_horizontal = 3
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI"]
+text = "Voltar ao Mapa"

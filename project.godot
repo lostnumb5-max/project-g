@@ -12,14 +12,29 @@ config_version=5
 
 config/name="Project G"
 run/main_scene="uid://ddaovk04rbn65"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameData="*uid://dkg5qmxrh010e"
+EnemyDatabase="*uid://mccbxva17y3d"
+ItemDatabase="*uid://duul2p6em1ayq"
+SkillDatabase="*res://Scripts/SkillDatabase.gd"
+StatusDatabase="*res://Scripts/StatusDatabase.gd"
+CraftDatabase="*res://Scripts/CraftDatabase.gd"
+MissionDatabase="*res://Scripts/MissionDatabase.gd"
+ProficiencyDatabase="*res://Scripts/ProficiencyDatabase.gd"
 
 [display]
 
 window/size/viewport_width=480
 window/size/viewport_height=854
 window/handheld/orientation=1
+
+[gui]
+
+theme/custom_font="uid://th8vr2lcmhri"
 
 [physics]
 

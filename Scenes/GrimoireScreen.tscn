@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://8j8xcq0foyfh"]
+
+[ext_resource type="Script" uid="uid://ufnujbrkvxaq" path="res://Scenes/GrimoireScreen.gd" id="1_grscr"]
+
+[node name="GrimoireScreen" type="Node2D" unique_id=439911565]
+script = ExtResource("1_grscr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1373884464]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1291965738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI" unique_id=494526962]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 460.0
+offset_bottom = 38.0
+text = "Skills"
+
+[node name="LabelArvores" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=835560769]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 42.0
+offset_right = 460.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CanvasLayer/UI" unique_id=1483677727]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 130.0
+offset_right = 460.0
+offset_bottom = 710.0
+
+[node name="ListBox" type="VBoxContainer" parent="CanvasLayer/UI/Scroll" unique_id=346167589]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelDetalhe" type="PanelContainer" parent="CanvasLayer/UI" unique_id=995337078]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 100.0
+offset_right = 460.0
+offset_bottom = 720.0
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/UI/PanelDetalhe" unique_id=296662983]
+layout_mode = 2
+
+[node name="LabelDetalhe" type="Label" parent="CanvasLayer/UI/PanelDetalhe/VBox" unique_id=253774971]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="BtnUsar" type="Button" parent="CanvasLayer/UI/PanelDetalhe/VBox" unique_id=1329039958]
+layout_mode = 2
+text = "Usar Grimório"
+
+[node name="BtnFecharDetalhe" type="Button" parent="CanvasLayer/UI/PanelDetalhe/VBox" unique_id=693633266]
+layout_mode = 2
+text = "Fechar"
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI" unique_id=96004522]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 730.0
+offset_right = 120.0
+offset_bottom = 760.0
+text = "← Voltar"

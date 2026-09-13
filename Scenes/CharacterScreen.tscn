@@ -1,0 +1,537 @@
+[gd_scene format=3 uid="uid://70yn2epagkbj"]
+
+[ext_resource type="Script" uid="uid://bbnwcwq7l68s0" path="res://Scenes/CharacterScreen.gd" id="1_rf4ot"]
+[ext_resource type="Texture2D" uid="uid://daw5ao65j1kr5" path="res://Sprites/Inventory/Inventory.png" id="2_ob7i2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_338vp"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(295, 6, 30, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fleci"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(253, 6, 30, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1m7i"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(299, 249, 34, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76hu3"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(393, 173, 69, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nnsl"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(9, 1, 226, 421)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1avbh"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(257, 282, 85, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps4wj"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(257, 301, 61, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbx2j"]
+atlas = ExtResource("2_ob7i2")
+region = Rect2(248, 416, 10, 10)
+
+[node name="CharacterScreen" type="Node2D" unique_id=1491516702]
+script = ExtResource("1_rf4ot")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=874722771]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1465345354]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -239.5
+offset_right = 239.5
+offset_bottom = 861.0
+grow_horizontal = 2
+
+[node name="LabelNome" type="Label" parent="CanvasLayer/UI" unique_id=2088304988]
+z_index = 1
+layout_mode = 0
+offset_left = 217.5
+offset_top = 33.0
+offset_right = 264.5
+offset_bottom = 56.0
+text = "Nome"
+horizontal_alignment = 1
+
+[node name="LabelNivel" type="Label" parent="CanvasLayer/UI" unique_id=1421747564]
+layout_mode = 0
+offset_left = 29.5
+offset_top = 78.0
+offset_right = 69.5
+offset_bottom = 121.0
+text = "lvl"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnAbaEquip" type="Button" parent="CanvasLayer/UI" unique_id=531298122]
+top_level = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 809.0
+offset_right = 184.0
+offset_bottom = 840.0
+text = "Equip"
+
+[node name="BtnAbaStatus" type="Button" parent="CanvasLayer/UI" unique_id=725635170]
+top_level = true
+layout_mode = 0
+offset_left = 194.0
+offset_top = 809.0
+offset_right = 357.0
+offset_bottom = 840.0
+text = "Status"
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI" unique_id=628605872]
+top_level = true
+layout_mode = 0
+offset_left = 367.0
+offset_top = 809.0
+offset_right = 463.0
+offset_bottom = 840.0
+text = "Voltar"
+
+[node name="PanelEquip" type="Control" parent="CanvasLayer/UI" unique_id=662482140]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -239.5
+offset_top = 117.0
+offset_right = 239.5
+offset_bottom = 861.0
+grow_horizontal = 2
+
+[node name="CharPreview" type="ColorRect" parent="CanvasLayer/UI/PanelEquip" unique_id=1083747468]
+layout_mode = 0
+offset_left = 93.5
+offset_top = -23.0
+offset_right = 300.5
+offset_bottom = 286.6977
+color = Color(1, 1, 1, 0.42745098)
+
+[node name="SlotCapacete" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=2090011244]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.5
+offset_top = -29.0
+offset_right = 91.94827
+offset_bottom = 43.0
+text = "Cap"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotTorso" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1605787263]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.5
+offset_top = 48.0
+offset_right = 91.94827
+offset_bottom = 120.0
+text = "Torso"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotLuvas" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=268607701]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.5
+offset_top = 125.0
+offset_right = 91.94827
+offset_bottom = 197.0
+text = "Luvas"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotBotas" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1365912315]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.5
+offset_top = 206.0
+offset_right = 91.94827
+offset_bottom = 278.0
+text = "Botas"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotBrincos" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1306843004]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.5
+offset_top = 290.0
+offset_right = 91.94827
+offset_bottom = 362.0
+text = "Brincos"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotAnelDir" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=126697929]
+texture_filter = 1
+layout_mode = 0
+offset_left = 251.5
+offset_top = 289.0
+offset_right = 330.94827
+offset_bottom = 361.0
+text = "Anel D"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotAnelEsq" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1825610430]
+texture_filter = 1
+layout_mode = 0
+offset_left = 318.5
+offset_top = 288.0
+offset_right = 397.94827
+offset_bottom = 360.0
+text = "Anel E"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotColar" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1672545869]
+texture_filter = 1
+layout_mode = 0
+offset_left = 385.5
+offset_top = 287.0
+offset_right = 464.94827
+offset_bottom = 359.0
+text = "Colar"
+icon = SubResource("AtlasTexture_338vp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotArmaDir" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1236347838]
+texture_filter = 1
+layout_mode = 0
+offset_left = 93.5
+offset_top = 290.0
+offset_right = 172.94827
+offset_bottom = 362.0
+text = "Mao D"
+icon = SubResource("AtlasTexture_fleci")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SlotArmaEsq" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=88987301]
+texture_filter = 1
+layout_mode = 0
+offset_left = 176.5
+offset_top = 290.0
+offset_right = 255.94827
+offset_bottom = 362.0
+text = "Mao E"
+icon = SubResource("AtlasTexture_fleci")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="GridInventario" type="GridContainer" parent="CanvasLayer/UI/PanelEquip" unique_id=1090364315]
+layout_mode = 0
+offset_left = 20.5
+offset_top = 452.0
+offset_right = 458.5
+offset_bottom = 669.0
+columns = 7
+
+[node name="BtnAll" type="Button" parent="CanvasLayer/UI/PanelEquip" unique_id=1729640070]
+top_level = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 527.0
+offset_right = 107.900314
+offset_bottom = 565.0
+text = "ALL"
+icon = SubResource("AtlasTexture_w1m7i")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="StatusPanel" type="Panel" parent="CanvasLayer/UI/PanelEquip" unique_id=1786142958]
+layout_mode = 0
+offset_left = 328.5
+offset_top = -22.0
+offset_right = 451.5
+offset_bottom = 285.0
+
+[node name="Status" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=2121093664]
+z_index = 1
+texture_filter = 1
+position = Vector2(54.999985, 13)
+scale = Vector2(2.08, 2.08)
+texture = SubResource("AtlasTexture_76hu3")
+
+[node name="LabelPontos" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=1399755100]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 212.99998
+offset_right = 16.0
+offset_bottom = 235.99998
+scale = Vector2(0.8, 0.8)
+
+[node name="RowFOR" type="HBoxContainer" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=919611245]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 125.0
+offset_bottom = 95.0
+scale = Vector2(0.8, 0.8)
+
+[node name="LabelFOR" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowFOR" unique_id=1624290770]
+layout_mode = 2
+text = "For:"
+
+[node name="BtnFOR" type="Button" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowFOR" unique_id=911279715]
+layout_mode = 2
+
+[node name="RowDES" type="HBoxContainer" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=992186309]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 95.0
+offset_right = 53.0
+offset_bottom = 125.0
+scale = Vector2(0.8, 0.8)
+alignment = 1
+
+[node name="LabelDES" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowDES" unique_id=795244519]
+layout_mode = 2
+text = "Des:"
+
+[node name="BtnDES" type="Button" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowDES" unique_id=1242210970]
+layout_mode = 2
+
+[node name="RowINT" type="HBoxContainer" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=1574562217]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 124.0
+offset_right = 46.0
+offset_bottom = 147.0
+scale = Vector2(0.8, 0.8)
+alignment = 1
+
+[node name="LabelINT" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowINT" unique_id=575523051]
+layout_mode = 2
+text = "Int:"
+
+[node name="BtnINT" type="Button" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowINT" unique_id=772213813]
+layout_mode = 2
+
+[node name="RowAGI" type="HBoxContainer" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=583416628]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 149.0
+offset_right = 52.0
+offset_bottom = 172.0
+scale = Vector2(0.8, 0.8)
+alignment = 1
+
+[node name="LabelAGI" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowAGI" unique_id=1405122689]
+layout_mode = 2
+text = "Agi: "
+
+[node name="BtnAGI" type="Button" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowAGI" unique_id=1089697929]
+layout_mode = 2
+
+[node name="RowCON" type="HBoxContainer" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=1552116777]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 173.0
+offset_right = 53.0
+offset_bottom = 196.0
+scale = Vector2(0.8, 0.8)
+alignment = 1
+
+[node name="LabelCON" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowCON" unique_id=1858575990]
+layout_mode = 2
+text = "Con:"
+
+[node name="BtnCON" type="Button" parent="CanvasLayer/UI/PanelEquip/StatusPanel/RowCON" unique_id=1226553147]
+layout_mode = 2
+
+[node name="LabelStatus" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=142310342]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 1.0
+offset_right = 77.0
+offset_bottom = 25.0
+scale = Vector2(0.8, 0.8)
+text = "Status"
+
+[node name="LabelHP" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=2090532869]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 29.0
+offset_right = 59.0
+offset_bottom = 53.0
+scale = Vector2(0.8, 0.8)
+text = "HP"
+
+[node name="LabelHP2" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/LabelHP" unique_id=749094915]
+layout_mode = 0
+offset_left = 36.249996
+offset_right = 85.25
+offset_bottom = 24.0
+text = "1000/1000"
+
+[node name="LabelMP" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel" unique_id=377204937]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 47.0
+offset_right = 59.0
+offset_bottom = 71.0
+scale = Vector2(0.8, 0.8)
+text = "MP"
+
+[node name="LabelHP2" type="Label" parent="CanvasLayer/UI/PanelEquip/StatusPanel/LabelMP" unique_id=1842127530]
+layout_mode = 0
+offset_left = 36.249996
+offset_right = 85.25
+offset_bottom = 24.0
+text = "1000/1000"
+
+[node name="Arco" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip" unique_id=45577878]
+texture_filter = 1
+position = Vector2(239.5, 324.96457)
+scale = Vector2(2.08, 2.08)
+texture = SubResource("AtlasTexture_4nnsl")
+
+[node name="Bottom2" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip/Arco" unique_id=789716953]
+z_index = 1
+position = Vector2(-65.192314, 184.99782)
+texture = SubResource("AtlasTexture_1avbh")
+
+[node name="Bottom3" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip/Arco" unique_id=999571691]
+z_index = 1
+position = Vector2(17.792692, 185.0038)
+texture = SubResource("AtlasTexture_1avbh")
+
+[node name="Bottom4" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip/Arco" unique_id=1052224798]
+z_index = 1
+position = Vector2(77.81469, 184.04579)
+texture = SubResource("AtlasTexture_ps4wj")
+
+[node name="Gold" type="Sprite2D" parent="CanvasLayer/UI/PanelEquip/Arco" unique_id=1180920906]
+z_index = 1
+position = Vector2(97.11539, 43.76705)
+texture = SubResource("AtlasTexture_wbx2j")
+
+[node name="PanelStatus" type="Control" parent="CanvasLayer/UI" unique_id=1514360700]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -239.5
+offset_top = 140.0
+offset_right = 239.5
+offset_bottom = 861.0
+grow_horizontal = 2
+
+[node name="LabelPontos" type="Label" parent="CanvasLayer/UI/PanelStatus" unique_id=1377997571]
+layout_mode = 0
+offset_left = 251.5
+offset_top = -21.0
+offset_right = 252.5
+offset_bottom = 2.0
+
+[node name="RowFOR" type="HBoxContainer" parent="CanvasLayer/UI/PanelStatus" unique_id=1116564372]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 3.0
+offset_right = 149.5
+offset_bottom = 34.0
+
+[node name="LabelFOR" type="Label" parent="CanvasLayer/UI/PanelStatus/RowFOR" unique_id=15554331]
+layout_mode = 2
+text = "For:"
+
+[node name="BtnFOR" type="Button" parent="CanvasLayer/UI/PanelStatus/RowFOR" unique_id=141793348]
+layout_mode = 2
+
+[node name="RowDES" type="HBoxContainer" parent="CanvasLayer/UI/PanelStatus" unique_id=1585754826]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 41.0
+offset_right = 78.5
+offset_bottom = 71.0
+alignment = 1
+
+[node name="LabelDES" type="Label" parent="CanvasLayer/UI/PanelStatus/RowDES" unique_id=2129027660]
+layout_mode = 2
+text = "Des:"
+
+[node name="BtnDES" type="Button" parent="CanvasLayer/UI/PanelStatus/RowDES" unique_id=1987174434]
+layout_mode = 2
+
+[node name="RowINT" type="HBoxContainer" parent="CanvasLayer/UI/PanelStatus" unique_id=967601122]
+layout_mode = 0
+offset_left = 36.5
+offset_top = 78.0
+offset_right = 74.5
+offset_bottom = 101.0
+alignment = 1
+
+[node name="LabelINT" type="Label" parent="CanvasLayer/UI/PanelStatus/RowINT" unique_id=2120339835]
+layout_mode = 2
+text = "Int:"
+
+[node name="BtnINT" type="Button" parent="CanvasLayer/UI/PanelStatus/RowINT" unique_id=1796714390]
+layout_mode = 2
+
+[node name="RowAGI" type="HBoxContainer" parent="CanvasLayer/UI/PanelStatus" unique_id=1916252620]
+layout_mode = 0
+offset_left = 35.5
+offset_top = 106.0
+offset_right = 80.5
+offset_bottom = 129.0
+alignment = 1
+
+[node name="LabelAGI" type="Label" parent="CanvasLayer/UI/PanelStatus/RowAGI" unique_id=350264964]
+layout_mode = 2
+text = "Agi: "
+
+[node name="BtnAGI" type="Button" parent="CanvasLayer/UI/PanelStatus/RowAGI" unique_id=156493035]
+layout_mode = 2
+
+[node name="RowCON" type="HBoxContainer" parent="CanvasLayer/UI/PanelStatus" unique_id=998318568]
+layout_mode = 0
+offset_left = 36.5
+offset_top = 136.0
+offset_right = 83.5
+offset_bottom = 159.0
+alignment = 1
+
+[node name="LabelCON" type="Label" parent="CanvasLayer/UI/PanelStatus/RowCON" unique_id=3738830]
+layout_mode = 2
+text = "Con:"
+
+[node name="BtnCON" type="Button" parent="CanvasLayer/UI/PanelStatus/RowCON" unique_id=1448896404]
+layout_mode = 2
+
+[node name="LabelSecundarios" type="Label" parent="CanvasLayer/UI/PanelStatus" unique_id=1007589104]
+layout_mode = 0
+offset_left = 60.5
+offset_top = 196.0
+offset_right = 384.5
+offset_bottom = 533.0

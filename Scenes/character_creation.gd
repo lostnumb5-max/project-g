@@ -12,121 +12,153 @@ var current_step: int = Step.GENDER
 @onready var character_rig: CharacterRig = $CharacterRig/Body
 @onready var camera: Camera2D = $Camera2D
 
-# Controles Globais de Navegação
+# Navegação
 @onready var btn_next: Button = $CanvasLayer/UI/Navigation/BtnNext
 @onready var btn_prev: Button = $CanvasLayer/UI/Navigation/BtnPrev
 
-# Painéis de cada Etapa
-@onready var panel_gender: Control = $CanvasLayer/UI/Panels/PanelGender
-@onready var panel_skin: Control = $CanvasLayer/UI/Panels/PanelSkin
-@onready var panel_face: Control = $CanvasLayer/UI/Panels/PanelFace
-@onready var panel_hair: Control = $CanvasLayer/UI/Panels/PanelHair
-@onready var panel_outfit: Control = $CanvasLayer/UI/Panels/PanelOutfit
-@onready var panel_name: Control = $CanvasLayer/UI/Panels/PanelName
+# Painéis
+@onready var panel_gender: Control  = $CanvasLayer/UI/Panels/PanelGender
+@onready var panel_skin: Control    = $CanvasLayer/UI/Panels/PanelSkin
+@onready var panel_face: Control    = $CanvasLayer/UI/Panels/PanelFace
+@onready var panel_hair: Control    = $CanvasLayer/UI/Panels/PanelHair
+@onready var panel_outfit: Control  = $CanvasLayer/UI/Panels/PanelOutfit
+@onready var panel_name: Control    = $CanvasLayer/UI/Panels/PanelName
 
-# --- Referências Internas dos Painéis ---
 # Gênero
-@onready var btn_male: Button = panel_gender.get_node("BtnMale")
-@onready var btn_female: Button = panel_gender.get_node("BtnFemale")
+@onready var btn_male: Button   = $CanvasLayer/UI/Panels/PanelGender/BtnMale
+@onready var btn_female: Button = $CanvasLayer/UI/Panels/PanelGender/BtnFemale
 
-# Pele (Usa setas simples)
-@onready var btn_skin_left: Button = panel_skin.get_node("BtnSkinLeft")
-@onready var btn_skin_right: Button = panel_skin.get_node("BtnSkinRight")
+# Pele
+@onready var btn_skin_left: Button  = $CanvasLayer/UI/Panels/PanelSkin/BtnSkinLeft
+@onready var btn_skin_right: Button = $CanvasLayer/UI/Panels/PanelSkin/BtnSkinRight
 
-# Face (Categorias)
-@onready var face_categories = panel_face.get_node("Categorias")
-@onready var face_arrows = panel_face.get_node("SetasFrames")
+# Rosto — categorias
+@onready var btn_olhos: Button       = $CanvasLayer/UI/Panels/PanelFace/Categorias/BtnOlhos
+@onready var btn_boca: Button        = $CanvasLayer/UI/Panels/PanelFace/Categorias/BtnBoca
+@onready var btn_nariz: Button       = $CanvasLayer/UI/Panels/PanelFace/Categorias/BtnNariz
+@onready var btn_sobrancelha: Button = $CanvasLayer/UI/Panels/PanelFace/Categorias/BtnSobrancelha
+@onready var btn_cabeca: Button      = $CanvasLayer/UI/Panels/PanelFace/Categorias/BtnCabeca
 
-# Hair (Setas Frame e Cor)
-@onready var hair_arrows_frame = panel_hair.get_node("SetasFrames")
-@onready var hair_arrows_color = panel_hair.get_node("SetasCor")
+# Rosto — setas de frame
+@onready var face_left: Button  = $CanvasLayer/UI/Panels/PanelFace/SetasFrames/BtnLeft
+@onready var face_right: Button = $CanvasLayer/UI/Panels/PanelFace/SetasFrames/BtnRight
 
-# Outfit (Três Botões)
-@onready var btn_outfit_1: Button = panel_outfit.get_node("BtnOutfit1")
-@onready var btn_outfit_2: Button = panel_outfit.get_node("BtnOutfit2")
-@onready var btn_outfit_3: Button = panel_outfit.get_node("BtnOutfit3")
+# Cabelo — setas de frame e cor
+@onready var hair_frame_left: Button  = $CanvasLayer/UI/Panels/PanelHair/SetasFrames/BtnLeft
+@onready var hair_frame_right: Button = $CanvasLayer/UI/Panels/PanelHair/SetasFrames/BtnRight
+@onready var hair_color_left: Button  = $CanvasLayer/UI/Panels/PanelHair/SetasCor/BtnLeft
+@onready var hair_color_right: Button = $CanvasLayer/UI/Panels/PanelHair/SetasCor/BtnRight
+
+# Roupa
+@onready var btn_outfit_1: Button = $CanvasLayer/UI/Panels/PanelOutfit/BtnOutfit1
+@onready var btn_outfit_2: Button = $CanvasLayer/UI/Panels/PanelOutfit/BtnOutfit2
+@onready var btn_outfit_3: Button = $CanvasLayer/UI/Panels/PanelOutfit/BtnOutfit3
 
 # Nome
-@onready var name_input: LineEdit = panel_name.get_node("LineEditName")
+@onready var name_input: LineEdit = $CanvasLayer/UI/Panels/PanelName/LineEditName
 
 # ==========================================
-# VARIÁVEIS DE CONTROLE INTERNO
+# VARIÁVEIS DE CONTROLE
 # ==========================================
-var active_part: String = "" # Ex: "eyes", "hair", "skin"
-var max_idx: int = 0
-var max_color: int = 0
-var chosen_outfit_idx: int = 1
+var active_face_part: String = "eyes"
+var chosen_outfit_idx: int = 0
+var _cam_default_pos: Vector2
 
-# Roupas iniciais (IDs dos Resources de Equipamento)
-# Diferentes baseado no gênero escolhido!
 var starter_outfits = {
 	"masculino": ["outfit_m_01", "outfit_m_02", "outfit_m_03"],
-	"feminino": ["outfit_f_01", "outfit_f_02", "outfit_f_03"]
+	"feminino":  ["outfit_f_01", "outfit_f_02", "outfit_f_03"]
 }
 
+# Botões de categoria do rosto — usados para destacar o selecionado
+var _face_category_buttons: Dictionary = {}
+
+# ==========================================
+# INICIALIZAÇÃO
+# ==========================================
 func _ready():
+	_cam_default_pos = camera.position
+	_face_category_buttons = {
+		"eyes":       btn_olhos,
+		"mouth":      btn_boca,
+		"nose":       btn_nariz,
+		"eyebrows":   btn_sobrancelha,
+		"head":       btn_cabeca,
+	}
 	_connect_signals()
 	_update_wizard_ui()
 
 func _connect_signals():
-	# Navegação
 	btn_next.pressed.connect(_on_next_pressed)
 	btn_prev.pressed.connect(_on_prev_pressed)
-	
+
 	# Gênero
 	btn_male.pressed.connect(func(): _set_gender("masculino"))
 	btn_female.pressed.connect(func(): _set_gender("feminino"))
-	
+
 	# Pele
-	btn_skin_left.pressed.connect(func(): _cycle_color("skin", -1))
-	btn_skin_right.pressed.connect(func(): _cycle_color("skin", 1))
-	
-	# Face e Cabelo (Conecte seus botões de categoria aqui, ex: BtnOlhos)
-	# ... (Mantenha as lógicas de botões de categorias do script anterior para selecionar active_part)
-	
-	# Roupas
-	btn_outfit_1.pressed.connect(func(): _equip_starter(0))
-	btn_outfit_2.pressed.connect(func(): _equip_starter(1))
-	btn_outfit_3.pressed.connect(func(): _equip_starter(2))
+	btn_skin_left.pressed.connect(func():  _cycle_color("skin", -1))
+	btn_skin_right.pressed.connect(func(): _cycle_color("skin",  1))
+
+	# Rosto — categorias
+	btn_olhos.pressed.connect(func():       _set_face_part("eyes"))
+	btn_boca.pressed.connect(func():        _set_face_part("mouth"))
+	btn_nariz.pressed.connect(func():       _set_face_part("nose"))
+	btn_sobrancelha.pressed.connect(func(): _set_face_part("eyebrows"))
+	btn_cabeca.pressed.connect(func():      _set_face_part("head"))
+
+	# Rosto — setas de frame
+	face_left.pressed.connect(func():  _cycle_frame(active_face_part, -1))
+	face_right.pressed.connect(func(): _cycle_frame(active_face_part,  1))
+
+	# Cabelo
+	hair_frame_left.pressed.connect(func():  _cycle_frame("hair", -1))
+	hair_frame_right.pressed.connect(func(): _cycle_frame("hair",  1))
+	hair_color_left.pressed.connect(func():  _cycle_color("hair", -1))
+	hair_color_right.pressed.connect(func(): _cycle_color("hair",  1))
+
+	# Roupa
+	btn_outfit_1.pressed.connect(func(): _select_outfit(0))
+	btn_outfit_2.pressed.connect(func(): _select_outfit(1))
+	btn_outfit_3.pressed.connect(func(): _select_outfit(2))
 
 # ==========================================
-# LÓGICA DO WIZARD (MÁQUINA DE ESTADOS)
+# WIZARD — NAVEGAÇÃO ENTRE ETAPAS
 # ==========================================
 func _update_wizard_ui():
-	# Esconde todos os painéis primeiro
 	panel_gender.hide()
 	panel_skin.hide()
 	panel_face.hide()
 	panel_hair.hide()
 	panel_outfit.hide()
 	panel_name.hide()
-	
+
 	btn_prev.visible = (current_step > Step.GENDER)
-	
+
 	match current_step:
 		Step.GENDER:
 			panel_gender.show()
 			btn_next.text = "Confirmar Gênero"
-			btn_next.disabled = false # Habilitar apenas se escolheu
 		Step.SKIN:
 			panel_skin.show()
-			active_part = "skin"
-			max_color = character_rig.get_max_colors("skin")
 			btn_next.text = "Confirmar Pele"
+			_zoom_face(false)
 		Step.FACE:
 			panel_face.show()
-			# Foca a câmera no rosto
-			# mover_camera(CAM_POS_FACE, CAM_ZOOM_FACE)
+			_set_face_part("eyes")
 			btn_next.text = "Confirmar Rosto"
+			_zoom_face(true)
 		Step.HAIR:
 			panel_hair.show()
-			active_part = "hair"
 			btn_next.text = "Confirmar Cabelo"
+			_zoom_hair()
+			# Sincroniza visual do cabelo ao entrar no painel
+			character_rig.update_part("hair", character_rig.current_look.get("hair_frame", 0))
+			character_rig.update_color("hair", character_rig.current_look.get("hair_color_idx", 0))
 		Step.OUTFIT:
 			panel_outfit.show()
-			# Foca a câmera no corpo inteiro
-			# mover_camera(CAM_POS_BODY, CAM_ZOOM_BODY)
+			_select_outfit(0)
 			btn_next.text = "Confirmar Roupa"
+			_zoom_face(false)
 		Step.NAME:
 			panel_name.show()
 			btn_next.text = "Criar Personagem!"
@@ -139,41 +171,83 @@ func _on_next_pressed():
 		_update_wizard_ui()
 
 func _on_prev_pressed():
-	if current_step > Step.GENDER:
-		current_step -= 1
-		_update_wizard_ui()
+	current_step -= 1
+	_update_wizard_ui()
 
 # ==========================================
-# LÓGICA ESPECÍFICA DE CADA ETAPA
+# LÓGICA DE CADA ETAPA
 # ==========================================
 func _set_gender(g: String):
 	character_rig.set_gender(g)
-	# Destaque visual no botão selecionado
-	btn_male.modulate = Color.YELLOW if g == "masculino" else Color.WHITE
-	btn_female.modulate = Color.YELLOW if g == "feminino" else Color.WHITE
+	btn_male.modulate   = Color.YELLOW if g == "masculino" else Color.WHITE
+	btn_female.modulate = Color.YELLOW if g == "feminino"  else Color.WHITE
 
 func _cycle_color(part: String, direction: int):
-	var current_idx = character_rig.current_look[part + "_color_idx"]
-	var max_c = character_rig.get_max_colors(part)
-	
-	var new_idx = (current_idx + direction + max_c) % max_c
+	var current_idx: int = int(character_rig.current_look.get(part + "_color_idx", 0))
+	var max_c: int = character_rig.get_max_colors(part)
+	if max_c <= 1:
+		return
+	var new_idx: int = (current_idx + direction) % max_c
+	if new_idx < 0:
+		new_idx += max_c
 	character_rig.update_color(part, new_idx)
 
-func _equip_starter(outfit_slot: int):
-	chosen_outfit_idx = outfit_slot
-	var outfit_id = starter_outfits[character_rig.current_gender][outfit_slot]
-	
-	# Usa a função equipar_item que você já tem no CharacterRig!
-	# var res = load("res://itens/roupas/" + outfit_id + ".tres")
-	# character_rig.equipar_item(res)
-	print("Vestiu roupa: ", outfit_id)
+func _set_face_part(part: String):
+	active_face_part = part
+	for p in _face_category_buttons:
+		_face_category_buttons[p].modulate = Color.YELLOW if p == part else Color.WHITE
+
+func _cycle_frame(part: String, direction: int):
+	var key: String  = part + "_frame"
+	var current_idx: int = int(character_rig.current_look.get(key, 0))
+	var max_f: int = character_rig.get_max_frames(part)
+	if max_f <= 1:
+		return
+	var new_idx: int = (current_idx + direction) % max_f
+	if new_idx < 0:
+		new_idx += max_f
+	character_rig.update_part(part, new_idx)
+
+func _select_outfit(slot: int):
+	chosen_outfit_idx = slot
+	btn_outfit_1.modulate = Color.YELLOW if slot == 0 else Color.WHITE
+	btn_outfit_2.modulate = Color.YELLOW if slot == 1 else Color.WHITE
+	btn_outfit_3.modulate = Color.YELLOW if slot == 2 else Color.WHITE
+	var outfit_id = starter_outfits[character_rig.current_gender][slot]
+	print("Roupa selecionada: ", outfit_id)
+
+func _zoom_hair() -> void:
+	if camera == null:
+		return
+	var char_pos: Vector2 = $CharacterRig.global_position
+	var face_pos: Vector2 = char_pos + Vector2(-125, -400)
+	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(camera, "position", face_pos, 0.30)
+	tween.parallel().tween_property(camera, "zoom", Vector2(1.8, 1.8), 0.30)
+
+func _zoom_face(zoom_in: bool) -> void:
+	if camera == null:
+		return
+	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if zoom_in:
+		# O CharacterRig está em (224, 384) scale 5 — a cabeça fica ~150px acima
+		var char_pos: Vector2 = $CharacterRig.global_position
+		var face_pos: Vector2 = char_pos + Vector2(-75, -375)
+		tween.tween_property(camera, "position", face_pos, 0.35)
+		tween.parallel().tween_property(camera, "zoom", Vector2(2.5, 2.5), 0.35)
+	else:
+		tween.tween_property(camera, "position", _cam_default_pos, 0.25)
+		tween.parallel().tween_property(camera, "zoom", Vector2(1.0, 1.0), 0.25)
 
 func _finalize_character():
 	var char_name = name_input.text.strip_edges()
 	if char_name == "":
 		print("Por favor, digite um nome!")
 		return
-		
-	print("Personagem Criado! Nome: ", char_name)
-	# Aqui você salva o 'current_look' do Rig, o 'current_gender' e o Nome no seu Save System.
-	# E depois troca para a cena do Mapa (SagaMap)!
+
+	GameData.char_name = char_name
+	GameData.gender    = character_rig.current_gender
+	GameData.look      = character_rig.current_look.duplicate()
+	GameData.outfit_id = starter_outfits[character_rig.current_gender][chosen_outfit_idx]
+	GameData.save()
+	get_tree().change_scene_to_file("res://Scenes/CityMap.tscn")

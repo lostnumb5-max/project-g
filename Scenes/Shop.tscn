@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://shop_scene"]
+
+[ext_resource type="Script" path="res://Scenes/Shop.gd" id="1_script"]
+
+[node name="Shop" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="TopBar" type="HBoxContainer" parent="CanvasLayer/UI"]
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI/TopBar"]
+text = "Loja"
+theme_override_font_sizes/font_size = 18
+size_flags_horizontal = 3
+
+[node name="LabelSaldo" type="Label" parent="CanvasLayer/UI/TopBar"]
+text = "Den: 0"
+
+[node name="LabelAviso" type="Label" parent="CanvasLayer/UI"]
+text = ""
+modulate = Color(1, 0.4, 0.4, 1)
+
+[node name="LabelLoja" type="Label" parent="CanvasLayer/UI"]
+text = "— Comprar —"
+
+[node name="FilterBarLoja" type="HBoxContainer" parent="CanvasLayer/UI"]
+
+[node name="ScrollLoja" type="ScrollContainer" parent="CanvasLayer/UI"]
+size_flags_vertical = 3
+
+[node name="ListaLoja" type="VBoxContainer" parent="CanvasLayer/UI/ScrollLoja"]
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/UI"]
+
+[node name="LabelInv" type="Label" parent="CanvasLayer/UI"]
+text = "— Vender (metade do preço) —"
+
+[node name="FilterBarInv" type="HBoxContainer" parent="CanvasLayer/UI"]
+
+[node name="ScrollInv" type="ScrollContainer" parent="CanvasLayer/UI"]
+size_flags_vertical = 3
+
+[node name="ListaInv" type="VBoxContainer" parent="CanvasLayer/UI/ScrollInv"]
+size_flags_horizontal = 3
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI"]
+text = "Voltar à Cidade"

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b3opqqriu34cy"]
+
+[ext_resource type="Script" uid="uid://mpplvxvjrv0d" path="res://Scenes/StatusScreen.gd" id="1_nt27u"]
+
+[node name="StatusScreen" type="Node2D" unique_id=821477178]
+scale = Vector2(1, 0.995539)
+script = ExtResource("1_nt27u")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2133000566]
+
+[node name="UI" type="VBoxContainer" parent="CanvasLayer" unique_id=1602016211]
+offset_right = 480.0
+offset_bottom = 856.0
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI" unique_id=14144464]
+layout_mode = 2
+
+[node name="LabelNivel" type="Label" parent="CanvasLayer/UI" unique_id=847703470]
+layout_mode = 2
+
+[node name="LabelPontos" type="Label" parent="CanvasLayer/UI" unique_id=251034789]
+layout_mode = 2
+
+[node name="RowFOR" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1935381359]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelFOR" type="Label" parent="CanvasLayer/UI/RowFOR" unique_id=1292533441]
+layout_mode = 2
+
+[node name="BtnFOR" type="Button" parent="CanvasLayer/UI/RowFOR" unique_id=380289990]
+layout_mode = 2
+
+[node name="RowDES" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1921352342]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelDES" type="Label" parent="CanvasLayer/UI/RowDES" unique_id=368617710]
+layout_mode = 2
+
+[node name="BtnDES" type="Button" parent="CanvasLayer/UI/RowDES" unique_id=1948283532]
+layout_mode = 2
+
+[node name="RowINT" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=973164908]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelINT" type="Label" parent="CanvasLayer/UI/RowINT" unique_id=708209114]
+layout_mode = 2
+
+[node name="BtnINT" type="Button" parent="CanvasLayer/UI/RowINT" unique_id=1044257370]
+layout_mode = 2
+
+[node name="RowAGI" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1531960510]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelAGI" type="Label" parent="CanvasLayer/UI/RowAGI" unique_id=134812133]
+layout_mode = 2
+
+[node name="BtnAGI" type="Button" parent="CanvasLayer/UI/RowAGI" unique_id=1687421305]
+layout_mode = 2
+
+[node name="RowCON" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1787746665]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelCON" type="Label" parent="CanvasLayer/UI/RowCON" unique_id=435189806]
+layout_mode = 2
+
+[node name="BtnCON" type="Button" parent="CanvasLayer/UI/RowCON" unique_id=1484910728]
+layout_mode = 2
+
+[node name="LabelSecundarios" type="Label" parent="CanvasLayer/UI" unique_id=802812490]
+layout_mode = 2
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI" unique_id=898353183]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Voltar"
