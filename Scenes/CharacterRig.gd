@@ -106,11 +106,106 @@ var current_look = {
 }
 
 # ==========================================
+# MAPEAMENTO DE SLOTS → NÓS _ARM
+# Caminhos relativos à raiz do CharacterRig (Body).
+# ==========================================
+const SLOT_ARM_PATHS: Dictionary = {
+	"CAPACETE": [
+		"Quadril/Barriga/Torso/Pescoco/Cabeca/Head_F",
+		"Quadril/Barriga/Torso/Pescoco/Cabeca/Head_F/Head_B",
+	],
+	"TORSO": [
+		"Quadril/Quadril_Arm",
+		"Quadril/Barriga/Barriga_Arm",
+		"Quadril/Barriga/Torso/Torso_Arm",
+		"Quadril/Barriga/Torso/Ombro_D/Ombro_D_Arm",
+		"Quadril/Barriga/Torso/Ombro_D/Braco_D/Braco_D_Arm",
+		"Quadril/Barriga/Torso/Ombro_E/Ombro_E_Arm",
+		"Quadril/Barriga/Torso/Ombro_E/Braco_E/Braco_E_Arm",
+	],
+	"LUVAS": [
+		"Quadril/Barriga/Torso/Ombro_D/Braco_D/Antebraco_D/Antebraco_D_Arm",
+		"Quadril/Barriga/Torso/Ombro_D/Braco_D/Antebraco_D/Mao_D/Mao_D_Arm",
+		"Quadril/Barriga/Torso/Ombro_E/Braco_E/Antebraco_E/Antebraco_E_Arm",
+		"Quadril/Barriga/Torso/Ombro_E/Braco_E/Antebraco_E/Mao_E/Mao_E_Arm",
+	],
+	"BOTAS": [
+		"Quadril/Perna_D/Perna_D_Arm",
+		"Quadril/Perna_D/CanelaD/CanelaD_Arm",
+		"Quadril/Perna_D/CanelaD/Pe_D/Pe_D_Arm",
+		"Quadril/Perna_D/CanelaD/Pe_D/Dedos_D/Dedos_D_Arm",
+		"Quadril/Perna_E/Perna_E_Arm",
+		"Quadril/Perna_E/CanelaE/CanelaE_Arm",
+		"Quadril/Perna_E/CanelaE/Pe_E/Pe_E_Arm",
+		"Quadril/Perna_E/CanelaE/Pe_E/Dedos_E/Dedos_E_Arm",
+	],
+}
+
+# ==========================================
+# VISUAIS DE EQUIPAMENTO
+# ==========================================
+func aplicar_visual_slot(slot: String, item: Dictionary, gender: String) -> void:
+	if not SLOT_ARM_PATHS.has(slot):
+		return
+	var visual: Dictionary = item.get("visual", {})
+	var set_id: String     = visual.get("set", "")
+	var reg_key: String    = "regioes_m" if gender == "masculino" else "regioes_f"
+	var regioes: Dictionary = visual.get(reg_key, visual.get("regioes", {}))
+
+	var tex: Texture2D = null
+	if set_id != "":
+		var suffix := "-M" if gender == "masculino" else "-F"
+		var path   := "res://Sets/%s%s.png" % [set_id, suffix]
+		if ResourceLoader.exists(path):
+			tex = load(path)
+
+	for node_path: String in SLOT_ARM_PATHS[slot]:
+		var sp: Sprite2D = get_node_or_null(node_path)
+		if sp == null:
+			continue
+		if tex != null:
+			sp.texture = tex
+			if regioes.has(sp.name):
+				sp.region_enabled = true
+				sp.region_rect    = regioes[sp.name]
+		sp.visible = tex != null
+
+func limpar_visual_slot(slot: String) -> void:
+	if not SLOT_ARM_PATHS.has(slot):
+		return
+	for node_path: String in SLOT_ARM_PATHS[slot]:
+		var sp: Sprite2D = get_node_or_null(node_path)
+		if sp:
+			sp.visible = false
+
+func aplicar_todos_visuais(equipped: Dictionary, gender: String) -> void:
+	for slot: String in SLOT_ARM_PATHS.keys():
+		var item_id: String = equipped.get(slot, "")
+		if item_id == "":
+			limpar_visual_slot(slot)
+		else:
+			var item := ItemDatabase.get_item(item_id)
+			if item.has("visual"):
+				aplicar_visual_slot(slot, item, gender)
+			else:
+				limpar_visual_slot(slot)
+
+# ==========================================
 # LÓGICA DE GÊNERO E PELE
 # ==========================================
-func set_gender(gender: String):
+func set_gender(gender: String) -> void:
 	current_gender = gender
-	print("Gênero alterado para: ", gender)
+	update_body_for_gender(gender)
+
+func update_body_for_gender(gender: String) -> void:
+	var path = "res://Sprites/Body/M_Body.png" if gender == "masculino" \
+			 else "res://Sprites/Body/F_Body.png"
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return
+	torso_base.texture    = tex
+	braco_l_base.texture  = tex
+	braco_r_base.texture  = tex
 
 func get_max_colors(part_name: String) -> int:
 	match part_name:

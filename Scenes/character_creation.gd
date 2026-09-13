@@ -62,6 +62,7 @@ var current_step: int = Step.GENDER
 # ==========================================
 var active_face_part: String = "eyes"
 var chosen_outfit_idx: int = 0
+var _cam_default_pos: Vector2
 
 var starter_outfits = {
 	"masculino": ["outfit_m_01", "outfit_m_02", "outfit_m_03"],
@@ -75,6 +76,7 @@ var _face_category_buttons: Dictionary = {}
 # INICIALIZAÇÃO
 # ==========================================
 func _ready():
+	_cam_default_pos = camera.position
 	_face_category_buttons = {
 		"eyes":       btn_olhos,
 		"mouth":      btn_boca,
@@ -139,17 +141,24 @@ func _update_wizard_ui():
 		Step.SKIN:
 			panel_skin.show()
 			btn_next.text = "Confirmar Pele"
+			_zoom_face(false)
 		Step.FACE:
 			panel_face.show()
 			_set_face_part("eyes")
 			btn_next.text = "Confirmar Rosto"
+			_zoom_face(true)
 		Step.HAIR:
 			panel_hair.show()
 			btn_next.text = "Confirmar Cabelo"
+			_zoom_hair()
+			# Sincroniza visual do cabelo ao entrar no painel
+			character_rig.update_part("hair", character_rig.current_look.get("hair_frame", 0))
+			character_rig.update_color("hair", character_rig.current_look.get("hair_color_idx", 0))
 		Step.OUTFIT:
 			panel_outfit.show()
 			_select_outfit(0)
 			btn_next.text = "Confirmar Roupa"
+			_zoom_face(false)
 		Step.NAME:
 			panel_name.show()
 			btn_next.text = "Criar Personagem!"
@@ -174,9 +183,14 @@ func _set_gender(g: String):
 	btn_female.modulate = Color.YELLOW if g == "feminino"  else Color.WHITE
 
 func _cycle_color(part: String, direction: int):
-	var current_idx = character_rig.current_look[part + "_color_idx"]
-	var max_c = character_rig.get_max_colors(part)
-	character_rig.update_color(part, (current_idx + direction + max_c) % max_c)
+	var current_idx: int = int(character_rig.current_look.get(part + "_color_idx", 0))
+	var max_c: int = character_rig.get_max_colors(part)
+	if max_c <= 1:
+		return
+	var new_idx: int = (current_idx + direction) % max_c
+	if new_idx < 0:
+		new_idx += max_c
+	character_rig.update_color(part, new_idx)
 
 func _set_face_part(part: String):
 	active_face_part = part
@@ -184,10 +198,15 @@ func _set_face_part(part: String):
 		_face_category_buttons[p].modulate = Color.YELLOW if p == part else Color.WHITE
 
 func _cycle_frame(part: String, direction: int):
-	var key = part + "_frame"
-	var current_idx = character_rig.current_look[key]
-	var max_f = character_rig.get_max_frames(part)
-	character_rig.update_part(part, (current_idx + direction + max_f) % max_f)
+	var key: String  = part + "_frame"
+	var current_idx: int = int(character_rig.current_look.get(key, 0))
+	var max_f: int = character_rig.get_max_frames(part)
+	if max_f <= 1:
+		return
+	var new_idx: int = (current_idx + direction) % max_f
+	if new_idx < 0:
+		new_idx += max_f
+	character_rig.update_part(part, new_idx)
 
 func _select_outfit(slot: int):
 	chosen_outfit_idx = slot
@@ -196,6 +215,29 @@ func _select_outfit(slot: int):
 	btn_outfit_3.modulate = Color.YELLOW if slot == 2 else Color.WHITE
 	var outfit_id = starter_outfits[character_rig.current_gender][slot]
 	print("Roupa selecionada: ", outfit_id)
+
+func _zoom_hair() -> void:
+	if camera == null:
+		return
+	var char_pos: Vector2 = $CharacterRig.global_position
+	var face_pos: Vector2 = char_pos + Vector2(-125, -400)
+	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(camera, "position", face_pos, 0.30)
+	tween.parallel().tween_property(camera, "zoom", Vector2(1.8, 1.8), 0.30)
+
+func _zoom_face(zoom_in: bool) -> void:
+	if camera == null:
+		return
+	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if zoom_in:
+		# O CharacterRig está em (224, 384) scale 5 — a cabeça fica ~150px acima
+		var char_pos: Vector2 = $CharacterRig.global_position
+		var face_pos: Vector2 = char_pos + Vector2(-75, -375)
+		tween.tween_property(camera, "position", face_pos, 0.35)
+		tween.parallel().tween_property(camera, "zoom", Vector2(2.5, 2.5), 0.35)
+	else:
+		tween.tween_property(camera, "position", _cam_default_pos, 0.25)
+		tween.parallel().tween_property(camera, "zoom", Vector2(1.0, 1.0), 0.25)
 
 func _finalize_character():
 	var char_name = name_input.text.strip_edges()

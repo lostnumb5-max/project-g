@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://nfgew8ms0o6r"]
 
 [ext_resource type="Script" uid="uid://mfi4lqs7sp4b" path="res://Scenes/Battle.gd" id="1_wvl2i"]
+[ext_resource type="Texture2D" uid="uid://c0pc3cst5dviy" path="res://Sprites/Battle/Bases.png" id="2_l0uqe"]
+[ext_resource type="Texture2D" uid="uid://b4anhbbnhg4n4" path="res://Sprites/Icons/Battle_ATKFRAME_0.png" id="2_vr6xi"]
+[ext_resource type="Texture2D" uid="uid://4aw5cwfumdvo" path="res://Sprites/Icons/Battle_MAGFRAME_0.png" id="3_2h7oj"]
+[ext_resource type="Texture2D" uid="uid://b0u1p2cs6pt0l" path="res://Sprites/Icons/Battle_BACKFRAME.png" id="3_c5ef4"]
+[ext_resource type="Texture2D" uid="uid://cdmmstnnh01hh" path="res://Sprites/Icons/Battle_ATKICON_0.png" id="3_u22qb"]
+[ext_resource type="Texture2D" uid="uid://cvd62f5vkbk8g" path="res://Sprites/Battle/Frames.png" id="3_xmk5i"]
+[ext_resource type="Texture2D" uid="uid://dut7t372u61vd" path="res://Sprites/Icons/Battle_ITEFRAME_0.png" id="4_1samx"]
+[ext_resource type="Texture2D" uid="uid://c5gyi57ynivoc" path="res://Sprites/Icons/Battle_REVFRAME_0.png" id="5_8teo4"]
+[ext_resource type="Texture2D" uid="uid://5eqoqram5lv5" path="res://Sprites/Icons/Battle_MAGFRAME_00.png" id="5_qxnh6"]
+[ext_resource type="Texture2D" uid="uid://bn4dbgjjl21k7" path="res://Sprites/Icons/Battle_DEFMODE.png" id="6_c5ef4"]
+[ext_resource type="Texture2D" uid="uid://15x678sqkp86" path="res://Sprites/Icons/Battle_REVICON_0.png" id="8_6yjxy"]
 
 [node name="Battle" type="Node2D" unique_id=174186902]
 script = ExtResource("1_wvl2i")
@@ -8,62 +19,400 @@ script = ExtResource("1_wvl2i")
 [node name="Field" type="Node2D" parent="." unique_id=1062082739]
 
 [node name="EnemyBack" type="Node2D" parent="Field" unique_id=45425564]
-position = Vector2(240, 104)
+position = Vector2(240, 222)
+
+[node name="Base" type="Sprite2D" parent="Field/EnemyBack" unique_id=1220514968]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(76, 96, 88, 20)
+
+[node name="Frame" type="Sprite2D" parent="Field/EnemyBack" unique_id=1611102314]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(76, 96, 88, 20)
 
 [node name="EnemyLeft" type="Node2D" parent="Field" unique_id=1236648032]
-position = Vector2(92, 179)
+position = Vector2(103, 274)
+
+[node name="Base" type="Sprite2D" parent="Field/EnemyLeft" unique_id=1731751300]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(3, 125, 98, 22)
+
+[node name="Frame" type="Sprite2D" parent="Field/EnemyLeft" unique_id=796715907]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(3, 125, 98, 22)
 
 [node name="EnemyRight" type="Node2D" parent="Field" unique_id=253436669]
-position = Vector2(375, 180)
+position = Vector2(375, 274)
+
+[node name="Base" type="Sprite2D" parent="Field/EnemyRight" unique_id=1186901982]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(139, 125, 98, 22)
+
+[node name="Frame" type="Sprite2D" parent="Field/EnemyRight" unique_id=369371348]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(139, 125, 98, 22)
 
 [node name="EnemyFront" type="Node2D" parent="Field" unique_id=1901565547]
-position = Vector2(238, 259)
+position = Vector2(240, 333)
+
+[node name="Base" type="Sprite2D" parent="Field/EnemyFront" unique_id=2128209711]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(63, 155, 114, 28)
+
+[node name="Frame" type="Sprite2D" parent="Field/EnemyFront" unique_id=1536647913]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(63, 155, 114, 28)
 
 [node name="Center" type="Node2D" parent="Field" unique_id=970473908]
-position = Vector2(241, 420)
+position = Vector2(238, 402)
 
 [node name="AllyFront" type="Node2D" parent="Field" unique_id=1100647078]
-position = Vector2(243, 573)
+position = Vector2(240, 472)
+
+[node name="Base" type="Sprite2D" parent="Field/AllyFront" unique_id=225356755]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(61, 234, 118, 22)
+
+[node name="Frame" type="Sprite2D" parent="Field/AllyFront" unique_id=2108902706]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(61, 234, 118, 22)
 
 [node name="AllyLeft" type="Node2D" parent="Field" unique_id=1399941024]
-position = Vector2(97, 649)
+position = Vector2(91, 530)
+
+[node name="Base" type="Sprite2D" parent="Field/AllyLeft" unique_id=2064113501]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(3, 271, 84, 23)
+
+[node name="Frame" type="Sprite2D" parent="Field/AllyLeft" unique_id=53674766]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(3, 271, 84, 23)
 
 [node name="AllyRight" type="Node2D" parent="Field" unique_id=939668635]
-position = Vector2(394, 665)
+position = Vector2(388, 530)
+
+[node name="Base" type="Sprite2D" parent="Field/AllyRight" unique_id=1712219231]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(153, 271, 84, 23)
+
+[node name="Frame" type="Sprite2D" parent="Field/AllyRight" unique_id=469327713]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(153, 271, 84, 23)
 
 [node name="AllyBack" type="Node2D" parent="Field" unique_id=63497145]
-position = Vector2(245, 732)
+position = Vector2(240, 601)
+
+[node name="Base" type="Sprite2D" parent="Field/AllyBack" unique_id=654856762]
+modulate = Color(1, 1, 1, 0.22352941)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_l0uqe")
+region_enabled = true
+region_rect = Rect2(46, 304, 148, 32)
+
+[node name="Frame" type="Sprite2D" parent="Field/AllyBack" unique_id=1375529546]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_xmk5i")
+region_enabled = true
+region_rect = Rect2(46, 304, 148, 32)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1279652266]
 
 [node name="UI" type="Node2D" parent="CanvasLayer" unique_id=1854701177]
+texture_filter = 3
 
 [node name="LabelEnemyHP" type="Label" parent="CanvasLayer/UI" unique_id=238820117]
-offset_left = 42.0
-offset_top = 28.0
-offset_right = 82.0
-offset_bottom = 51.0
+offset_left = 28.0
+offset_top = 300.0
+offset_right = 68.0
+offset_bottom = 323.0
 
 [node name="LabelPlayerHP" type="Label" parent="CanvasLayer/UI" unique_id=765266099]
-offset_left = 415.0
-offset_top = 773.0
-offset_right = 455.0
-offset_bottom = 796.0
+offset_left = 292.0
+offset_top = 824.0
+offset_right = 332.0
+offset_bottom = 847.0
 
 [node name="ActionBar" type="ProgressBar" parent="CanvasLayer/UI" unique_id=1920179842]
-offset_left = 42.0
-offset_top = 813.0
-offset_right = 433.0
-offset_bottom = 840.0
+offset_left = 10.0
+offset_top = 793.0
+offset_right = 286.36
+offset_bottom = 820.0
+
+[node name="HPBar" type="ProgressBar" parent="CanvasLayer/UI" unique_id=924913795]
+modulate = Color(1, 0, 0.1254902, 1)
+offset_left = 10.0
+offset_top = 824.0
+offset_right = 286.36
+offset_bottom = 834.0
+value = 100.0
+show_percentage = false
+
+[node name="MPBar" type="ProgressBar" parent="CanvasLayer/UI" unique_id=281403543]
+modulate = Color(0.24705882, 0.14509805, 1, 1)
+offset_left = 10.0
+offset_top = 839.0
+offset_right = 286.36
+offset_bottom = 849.0
+value = 100.0
+show_percentage = false
 
 [node name="LabelActionPoints" type="Label" parent="CanvasLayer/UI" unique_id=51891148]
-offset_left = 387.0
-offset_top = 785.0
-offset_right = 427.0
-offset_bottom = 808.0
+offset_left = 26.0
+offset_top = 622.0
+offset_right = 66.0
+offset_bottom = 645.0
 
 [node name="BtnAttack" type="Button" parent="CanvasLayer/UI" unique_id=715792151]
-offset_left = 213.0
-offset_top = 755.0
-offset_right = 265.0
-offset_bottom = 798.0
+offset_left = 190.25
+offset_top = 683.0
+offset_right = 290.25
+offset_bottom = 783.0
+icon = ExtResource("2_vr6xi")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/BtnAttack" unique_id=1990968960]
+position = Vector2(50, 50.00006)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("3_u22qb")
+
+[node name="Back" type="Sprite2D" parent="CanvasLayer/UI/BtnAttack" unique_id=1079183485]
+modulate = Color(0, 0, 0, 0.36078432)
+show_behind_parent = true
+position = Vector2(50, 50)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("3_c5ef4")
+
+[node name="BtnMagic1" type="Button" parent="CanvasLayer/UI" unique_id=924783501]
+offset_left = 106.75
+offset_top = 693.0
+offset_right = 186.75
+offset_bottom = 773.0
+icon = ExtResource("5_qxnh6")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/BtnMagic1" unique_id=1412831381]
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_u22qb")
+
+[node name="Back" type="Sprite2D" parent="CanvasLayer/UI/BtnMagic1" unique_id=823524921]
+modulate = Color(0, 0, 0, 0.36078432)
+show_behind_parent = true
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_c5ef4")
+
+[node name="BtnMagic2" type="Button" parent="CanvasLayer/UI" unique_id=1626789645]
+offset_left = 13.0
+offset_top = 693.0
+offset_right = 93.0
+offset_bottom = 773.0
+icon = ExtResource("3_2h7oj")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/BtnMagic2" unique_id=494649139]
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_u22qb")
+
+[node name="Back" type="Sprite2D" parent="CanvasLayer/UI/BtnMagic2" unique_id=608308621]
+modulate = Color(0, 0, 0, 0.36078432)
+show_behind_parent = true
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_c5ef4")
+
+[node name="BtnItem" type="Button" parent="CanvasLayer/UI" unique_id=1924912257]
+offset_left = 294.75
+offset_top = 693.0
+offset_right = 374.75
+offset_bottom = 773.0
+icon = ExtResource("4_1samx")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/BtnItem" unique_id=1018433125]
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_u22qb")
+
+[node name="Back" type="Sprite2D" parent="CanvasLayer/UI/BtnItem" unique_id=1073606150]
+modulate = Color(0, 0, 0, 0.36078432)
+show_behind_parent = true
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_c5ef4")
+
+[node name="BtnRevive" type="Button" parent="CanvasLayer/UI" unique_id=1619329462]
+offset_left = 389.25
+offset_top = 693.0
+offset_right = 469.25
+offset_bottom = 773.0
+icon = ExtResource("5_8teo4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/BtnRevive" unique_id=788363441]
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("8_6yjxy")
+
+[node name="Back" type="Sprite2D" parent="CanvasLayer/UI/BtnRevive" unique_id=1989268151]
+modulate = Color(0, 0, 0, 0.36078432)
+show_behind_parent = true
+position = Vector2(40, 40)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_c5ef4")
+
+[node name="BtnMoveUp" type="Button" parent="CanvasLayer/UI" unique_id=1768390583]
+offset_left = 399.0
+offset_top = 370.0
+offset_right = 451.0
+offset_bottom = 413.0
+
+[node name="BtnMoveDown" type="Button" parent="CanvasLayer/UI" unique_id=2035683384]
+offset_left = 403.0
+offset_top = 462.0
+offset_right = 455.0
+offset_bottom = 505.0
+
+[node name="BtnMoveLeft" type="Button" parent="CanvasLayer/UI" unique_id=1140123612]
+offset_left = 370.0
+offset_top = 415.0
+offset_right = 422.0
+offset_bottom = 458.0
+
+[node name="BtnMoveRight" type="Button" parent="CanvasLayer/UI" unique_id=1100285848]
+offset_left = 429.0
+offset_top = 414.0
+offset_right = 481.0
+offset_bottom = 457.0
+
+[node name="LabelZone" type="Label" parent="CanvasLayer/UI" unique_id=1297065769]
+offset_left = 16.0
+offset_top = 667.0
+offset_right = 56.0
+offset_bottom = 690.0
+
+[node name="LabelMovePoints" type="Label" parent="CanvasLayer/UI" unique_id=818839531]
+offset_left = 294.0
+offset_top = 795.0
+offset_right = 330.0
+offset_bottom = 818.0
+
+[node name="BtnModo" type="Button" parent="CanvasLayer/UI" unique_id=1660198275]
+offset_left = 398.0
+offset_top = 787.0
+offset_right = 463.0
+offset_bottom = 852.0
+icon = ExtResource("6_c5ef4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ResultOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1615127993]
+visible = false
+offset_right = 478.0
+offset_bottom = 849.0
+color = Color(1, 1, 1, 0.18431373)
+
+[node name="LabelResultText" type="Label" parent="CanvasLayer/ResultOverlay" unique_id=1233247196]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 183.0
+offset_right = 315.0
+offset_bottom = 239.0
+
+[node name="LabelTimer" type="Label" parent="CanvasLayer/ResultOverlay" unique_id=1290917974]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 460.0
+offset_right = 297.0
+offset_bottom = 600.0
+
+[node name="DefeatOverlay" type="ColorRect" parent="CanvasLayer" unique_id=9551033]
+visible = false
+offset_right = 478.0
+offset_bottom = 849.0
+color = Color(1, 1, 1, 0.18431373)
+
+[node name="LabelDerrota" type="Label" parent="CanvasLayer/DefeatOverlay" unique_id=1535800499]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 183.0
+offset_right = 315.0
+offset_bottom = 239.0
+
+[node name="BtnTentarNovamente" type="Button" parent="CanvasLayer/DefeatOverlay" unique_id=318614915]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 386.0
+offset_right = 282.0
+offset_bottom = 417.0
+text = "Try Again"
+
+[node name="BtnVoltarCidade" type="Button" parent="CanvasLayer/DefeatOverlay" unique_id=95778568]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 427.0
+offset_right = 296.0
+offset_bottom = 458.0
+text = "Back to town"

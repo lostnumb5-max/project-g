@@ -1,0 +1,734 @@
+[gd_scene format=3 uid="uid://72r1qapumf35"]
+
+[ext_resource type="Script" uid="uid://qdlds2es83wy" path="res://Scenes/GuildScreen.gd" id="1_k1cij"]
+[ext_resource type="Texture2D" uid="uid://fb82bno8xvuy" path="res://Sprites/Icons/GeneralIcons.png" id="2_2capo"]
+[ext_resource type="Texture2D" uid="uid://bhpco5bcwlaxd" path="res://Sprites/Map/GuildHall/01.png" id="2_dgwmn"]
+[ext_resource type="Texture2D" uid="uid://oqe4c3wi5v7r" path="res://Sprites/Map/GuildHall/06.png" id="2_urou6"]
+[ext_resource type="Texture2D" uid="uid://u5vqhdguo4hr" path="res://Sprites/Map/GuildHall/02.png" id="3_373da"]
+[ext_resource type="Texture2D" uid="uid://daw5ao65j1kr5" path="res://Sprites/Inventory/Inventory.png" id="3_urou6"]
+[ext_resource type="Texture2D" uid="uid://cjdypij6f8hxh" path="res://Sprites/Map/GuildHall/03.png" id="4_2capo"]
+[ext_resource type="Texture2D" uid="uid://y1egqcr6pfoo" path="res://Sprites/Map/GuildHall/04.png" id="5_urou6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k4gdb"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dprvn"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dgwmn"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_373da"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2capo"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_urou6"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_okp21"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yr4hd"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cmmvd"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y3lyo"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fa64h"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ia6tb"]
+load_path = "res://.godot/imported/GeneralIcons.png-f89b39011d23912412bddbb112327d0f.ctex"
+
+[node name="GuildScreen" type="Node2D" unique_id=19458995]
+script = ExtResource("1_k1cij")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1667316517]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1069864141]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI" unique_id=1192575743]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 472.0
+offset_bottom = 44.0
+autowrap_mode = 3
+
+[node name="PanelSquad" type="Control" parent="CanvasLayer/UI" unique_id=887343942]
+visible = false
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 476.0
+offset_bottom = 800.0
+
+[node name="LabelSlotInfo" type="Label" parent="CanvasLayer/UI/PanelSquad" unique_id=148585365]
+layout_mode = 0
+offset_right = 472.0
+offset_bottom = 24.0
+autowrap_mode = 3
+
+[node name="SlotLider" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=1111976935]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 240.0
+offset_bottom = 58.0
+text = "Lider"
+
+[node name="SlotMembro1" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=1988924550]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 30.0
+
+[node name="SlotMembro2" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=678269317]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 30.0
+
+[node name="SlotMembro3" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=487797181]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 30.0
+
+[node name="SlotMembro4" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=289521650]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 30.0
+
+[node name="SlotMembro5" type="Button" parent="CanvasLayer/UI/PanelSquad" unique_id=2094244758]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 30.0
+
+[node name="PanelMembros" type="Control" parent="CanvasLayer/UI" unique_id=1729309674]
+visible = false
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 476.0
+offset_bottom = 800.0
+
+[node name="ScrollMembros" type="ScrollContainer" parent="CanvasLayer/UI/PanelMembros" unique_id=111222333]
+layout_mode = 0
+offset_right = 472.0
+offset_bottom = 752.0
+
+[node name="ListaMembros" type="VBoxContainer" parent="CanvasLayer/UI/PanelMembros/ScrollMembros" unique_id=243890114]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelRecrutar" type="Control" parent="CanvasLayer/UI" unique_id=1715281825]
+visible = false
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 476.0
+offset_bottom = 800.0
+
+[node name="VBoxRecrutar" type="VBoxContainer" parent="CanvasLayer/UI/PanelRecrutar" unique_id=444333222]
+layout_mode = 0
+offset_right = 472.0
+offset_bottom = 752.0
+
+[node name="BtnBuscarCandidatos" type="Button" parent="CanvasLayer/UI/PanelRecrutar/VBoxRecrutar" unique_id=1723878530]
+layout_mode = 2
+text = "Buscar Novos Candidatos"
+
+[node name="ScrollCandidatos" type="ScrollContainer" parent="CanvasLayer/UI/PanelRecrutar/VBoxRecrutar" unique_id=555444333]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListaCandidatos" type="VBoxContainer" parent="CanvasLayer/UI/PanelRecrutar/VBoxRecrutar/ScrollCandidatos" unique_id=825512951]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelStatus" type="Control" parent="CanvasLayer/UI" unique_id=444555666]
+visible = false
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 476.0
+offset_bottom = 800.0
+
+[node name="PanelMissoes" type="Control" parent="CanvasLayer/UI" unique_id=556677889]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 476.0
+offset_bottom = 800.0
+
+[node name="Board" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=268917621]
+texture_filter = 1
+position = Vector2(264, 356)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_urou6")
+
+[node name="Quest panel" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=641454639]
+texture_filter = 1
+position = Vector2(237, 47)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(78, 1, 161, 17)
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/Quest panel" unique_id=614928645]
+offset_left = -75.5
+offset_top = -4.5000014
+offset_right = 140.21426
+offset_bottom = 12.6428585
+scale = Vector2(0.7, 0.7)
+text = "Quest board"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="08" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=244249221]
+z_index = 10
+texture_filter = 1
+position = Vector2(43, 99)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_k4gdb")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/08" unique_id=1278809968]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "F"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="09" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=2075954871]
+z_index = 10
+texture_filter = 1
+position = Vector2(106, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/09" unique_id=2011568187]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "E"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="10" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=684957455]
+z_index = 10
+texture_filter = 1
+position = Vector2(168, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/10" unique_id=1867090414]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "D"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="11" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=22420159]
+z_index = 10
+texture_filter = 1
+position = Vector2(230, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/11" unique_id=1115284817]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "C"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="12" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=972585095]
+z_index = 10
+texture_filter = 1
+position = Vector2(292, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/12" unique_id=1504119558]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "B"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="13" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=975895790]
+z_index = 10
+texture_filter = 1
+position = Vector2(354, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/13" unique_id=345671888]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "A"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="14" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=425083869]
+z_index = 10
+texture_filter = 1
+position = Vector2(421, 99)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2capo")
+region_enabled = true
+region_rect = Rect2(157, 19, 25, 17)
+region_filter_clip_enabled = true
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/14" unique_id=2095945790]
+offset_left = -9.5
+offset_top = -5.0000014
+offset_right = 17.642853
+offset_bottom = 11.428564
+scale = Vector2(0.7, 0.7)
+text = "S"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="15" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=409067079]
+z_index = 10
+texture_filter = 1
+position = Vector2(68, 137)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_dprvn")
+region_enabled = true
+region_rect = Rect2(188, 19, 50, 17)
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/15" unique_id=1964657470]
+offset_left = -22.0
+offset_top = -5.0000014
+offset_right = 40.85714
+offset_bottom = 9.999998
+scale = Vector2(0.7, 0.7)
+text = "Ativas"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="16" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=2106021024]
+z_index = 10
+texture_filter = 1
+position = Vector2(182, 137)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_dprvn")
+region_enabled = true
+region_rect = Rect2(188, 19, 50, 17)
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/16" unique_id=1876579754]
+offset_left = -22.0
+offset_top = -5.0000014
+offset_right = 40.85714
+offset_bottom = 9.999998
+scale = Vector2(0.7, 0.7)
+text = "Urgentes"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="17" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=889754716]
+z_index = 10
+texture_filter = 1
+position = Vector2(297, 137)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_dprvn")
+region_enabled = true
+region_rect = Rect2(188, 19, 50, 17)
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/17" unique_id=863287858]
+offset_left = -22.0
+offset_top = -5.0000014
+offset_right = 40.85714
+offset_bottom = 9.999998
+scale = Vector2(0.7, 0.7)
+text = "Especiais"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="18" type="Sprite2D" parent="CanvasLayer/UI/PanelMissoes" unique_id=1067556241]
+z_index = 10
+texture_filter = 1
+position = Vector2(409, 137)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_dprvn")
+region_enabled = true
+region_rect = Rect2(188, 19, 50, 17)
+
+[node name="LabelGuildInfo" type="Label" parent="CanvasLayer/UI/PanelMissoes/18" unique_id=2060636774]
+offset_left = -22.0
+offset_top = -5.0000014
+offset_right = 40.85714
+offset_bottom = 9.999998
+scale = Vector2(0.7, 0.7)
+text = "Classe"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI/PanelMissoes" unique_id=165865142]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 162.0
+offset_right = 478.0
+offset_bottom = 602.0
+
+[node name="Back_01" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1049580733]
+texture_filter = 1
+position = Vector2(398.99997, 535)
+scale = Vector2(2.05, 2.05)
+texture = SubResource("CompressedTexture2D_dgwmn")
+centered = false
+region_enabled = true
+region_rect = Rect2(52, 349, 188, 24)
+
+[node name="BtnAbaSquad" type="Button" parent="CanvasLayer/UI/Back_01" unique_id=1172591333]
+z_index = 1
+texture_filter = 1
+anchors_preset = -1
+anchor_top = -0.18292682
+anchor_right = 0.9989166
+anchor_bottom = 1.167
+offset_right = 0.008560181
+offset_bottom = -0.0080013275
+text = "Formação"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Back_01" unique_id=728219991]
+z_index = 1
+texture_filter = 1
+position = Vector2(10.243922, 1.9512224)
+texture = SubResource("CompressedTexture2D_373da")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 405, 22, 20)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Back_01" unique_id=1081206600]
+z_index = 1
+texture_filter = 1
+position = Vector2(-5.8536587, -4.878049)
+texture = SubResource("CompressedTexture2D_dgwmn")
+centered = false
+region_enabled = true
+region_rect = Rect2(46, 386, 194, 34)
+
+[node name="Back_02" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1724043910]
+texture_filter = 1
+position = Vector2(399, 613)
+scale = Vector2(2.05, 2.05)
+texture = SubResource("CompressedTexture2D_2capo")
+centered = false
+region_enabled = true
+region_rect = Rect2(52, 349, 188, 24)
+
+[node name="BtnAbaMembros" type="Button" parent="CanvasLayer/UI/Back_02" unique_id=310732784]
+anchors_preset = -1
+anchor_left = -0.37104312
+anchor_right = 0.39387655
+offset_left = 70.243904
+offset_top = -6.3414717
+offset_right = 114.243904
+offset_bottom = 30.658527
+text = "Membros"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Back_02" unique_id=80793797]
+z_index = 1
+texture_filter = 1
+position = Vector2(8.780485, 1.9512224)
+texture = SubResource("CompressedTexture2D_urou6")
+centered = false
+region_enabled = true
+region_rect = Rect2(9, 332, 25, 20)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Back_02" unique_id=26311019]
+z_index = 1
+texture_filter = 1
+position = Vector2(-5.8536587, -4.878049)
+texture = SubResource("CompressedTexture2D_2capo")
+centered = false
+region_enabled = true
+region_rect = Rect2(46, 386, 194, 34)
+
+[node name="Back_03" type="Sprite2D" parent="CanvasLayer/UI" unique_id=996618254]
+texture_filter = 1
+position = Vector2(399, 693)
+scale = Vector2(2.05, 2.05)
+texture = SubResource("CompressedTexture2D_okp21")
+centered = false
+region_enabled = true
+region_rect = Rect2(52, 349, 188, 24)
+
+[node name="BtnAbaRecrutar" type="Button" parent="CanvasLayer/UI/Back_03" unique_id=1132559199]
+anchors_preset = -1
+anchor_left = 1.7933707
+anchor_top = -1.0784553
+anchor_right = 2.1806307
+anchor_bottom = -1.0784553
+offset_left = -337.1537
+offset_top = 21.2244
+offset_right = -222.15369
+offset_bottom = 52.224403
+text = "Recrutar"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Back_03" unique_id=1591548391]
+z_index = 1
+texture_filter = 1
+position = Vector2(10.2439, 0.487813)
+texture = SubResource("CompressedTexture2D_yr4hd")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 355, 22, 22)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Back_03" unique_id=1207934443]
+z_index = 1
+texture_filter = 1
+position = Vector2(-5.8536587, -4.878049)
+texture = SubResource("CompressedTexture2D_okp21")
+centered = false
+region_enabled = true
+region_rect = Rect2(46, 386, 194, 34)
+
+[node name="Back_04" type="Sprite2D" parent="CanvasLayer/UI" unique_id=717091907]
+texture_filter = 1
+position = Vector2(-306, 655)
+scale = Vector2(2.05, 2.05)
+texture = SubResource("CompressedTexture2D_cmmvd")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(52, 349, 188, 24)
+
+[node name="BtnAbaMissoes" type="Button" parent="CanvasLayer/UI/Back_04" unique_id=509226018]
+anchors_preset = -1
+anchor_left = -0.57125014
+anchor_top = 2.0268753
+anchor_right = -0.57125014
+anchor_bottom = 2.0268753
+offset_left = 107.88285
+offset_top = -53.523056
+offset_right = 294.22427
+offset_bottom = -22.523056
+text = "Missões"
+flat = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Back_04" unique_id=1958018638]
+z_index = 1
+texture_filter = 1
+position = Vector2(156.09756, 1.9512224)
+texture = SubResource("CompressedTexture2D_y3lyo")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 381, 22, 20)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Back_04" unique_id=1091547582]
+z_index = 1
+texture_filter = 1
+position = Vector2(9.536743e-06, -4.878049)
+texture = SubResource("CompressedTexture2D_cmmvd")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(46, 386, 194, 34)
+
+[node name="Back_05" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1171123537]
+texture_filter = 1
+position = Vector2(-306, 577)
+scale = Vector2(2.05, 2.05)
+texture = SubResource("CompressedTexture2D_fa64h")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(52, 349, 188, 24)
+
+[node name="BtnAbaStatus" type="Button" parent="CanvasLayer/UI/Back_05" unique_id=391515640]
+anchors_preset = -1
+anchor_left = -0.57125014
+anchor_top = 2.0268753
+anchor_right = -0.57125014
+anchor_bottom = 2.0268753
+offset_left = 107.88285
+offset_top = -53.523056
+offset_right = 294.22427
+offset_bottom = -22.523056
+text = "Guild Status"
+flat = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Back_05" unique_id=545937705]
+z_index = 1
+texture_filter = 1
+position = Vector2(157.07318, 1.9512224)
+texture = SubResource("CompressedTexture2D_ia6tb")
+centered = false
+region_enabled = true
+region_rect = Rect2(154, 327, 20, 20)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Back_05" unique_id=693408538]
+z_index = 1
+texture_filter = 1
+position = Vector2(9.536743e-06, -4.878049)
+texture = SubResource("CompressedTexture2D_fa64h")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(46, 386, 194, 34)
+
+[node name="Den" type="Sprite2D" parent="CanvasLayer/UI" unique_id=515902739]
+texture_filter = 1
+position = Vector2(16, 15)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_2capo")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(132, 298, 94, 22)
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Den" unique_id=459965181]
+z_index = 1
+texture_filter = 1
+position = Vector2(4.390244, 5.853649)
+texture = ExtResource("3_urou6")
+centered = false
+region_enabled = true
+region_rect = Rect2(248, 416, 10, 10)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Den" unique_id=1344839769]
+z_index = 1
+texture_filter = 1
+position = Vector2(-5, -5)
+texture = ExtResource("2_2capo")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(127, 263, 104, 32)
+
+[node name="LabelDen" type="Label" parent="CanvasLayer/UI/Den" unique_id=1996918147]
+anchors_preset = -1
+anchor_left = 0.38113654
+anchor_top = 19.92908
+anchor_right = 0.7184484
+anchor_bottom = 19.92908
+offset_left = -19.24147
+offset_top = -439.0007
+offset_right = 20.758537
+offset_bottom = -416.0007
+text = "10000"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Voltar" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1121181760]
+texture_filter = 1
+position = Vector2(271, 794.99994)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_2capo")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(132, 298, 94, 22)
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer/UI/Voltar" unique_id=2134884636]
+z_index = 1
+texture_filter = 1
+position = Vector2(7.8048744, 1.9511981)
+texture = ExtResource("2_2capo")
+centered = false
+region_enabled = true
+region_rect = Rect2(39, 328, 19, 18)
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/UI/Voltar" unique_id=1568324272]
+z_index = 1
+texture_filter = 1
+position = Vector2(-5, -5)
+texture = ExtResource("2_2capo")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(127, 263, 104, 32)
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI/Voltar" unique_id=740721682]
+offset_left = 8.292686
+offset_top = -1.9511943
+offset_right = 85.853676
+offset_bottom = 25.365852
+text = "Voltar"
+flat = true
+alignment = 2
+
+[node name="Guild" type="Node2D" parent="CanvasLayer" unique_id=1419610003]
+
+[node name="01" type="Sprite2D" parent="CanvasLayer/Guild" unique_id=1816678499]
+texture_filter = 1
+position = Vector2(218.4, 426.59998)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_dgwmn")
+
+[node name="02" type="Sprite2D" parent="CanvasLayer/Guild" unique_id=390656296]
+texture_filter = 1
+position = Vector2(218.4, 426.59998)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("3_373da")
+
+[node name="03" type="Sprite2D" parent="CanvasLayer/Guild" unique_id=1690961619]
+texture_filter = 1
+position = Vector2(218.4, 426.59998)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("4_2capo")
+
+[node name="04" type="Sprite2D" parent="CanvasLayer/Guild" unique_id=1400967377]
+texture_filter = 1
+position = Vector2(218.4, 426.59998)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("5_urou6")

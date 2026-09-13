@@ -145,13 +145,13 @@ offset_bottom = 853.0
 [node name="PanelGender" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=776225357]
 visible = false
 custom_minimum_size = Vector2(100, 50)
-layout_direction = 2
 layout_mode = 0
 offset_left = 2.0
 offset_top = 655.0
 offset_right = 318.66666
 offset_bottom = 731.0
 scale = Vector2(1.5, 1.5)
+layout_direction = 2
 alignment = 1
 
 [node name="BtnFemale" type="Button" parent="CanvasLayer/UI/Panels/PanelGender" unique_id=1844240667]
@@ -165,13 +165,13 @@ text = "Elynn"
 [node name="PanelSkin" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=1753100076]
 visible = false
 custom_minimum_size = Vector2(100, 50)
-layout_direction = 2
 layout_mode = 0
 offset_left = 2.0
 offset_top = 655.0
 offset_right = 318.66666
 offset_bottom = 731.0
 scale = Vector2(1.5, 1.5)
+layout_direction = 2
 alignment = 1
 
 [node name="BtnSkinLeft" type="Button" parent="CanvasLayer/UI/Panels/PanelSkin" unique_id=237481662]
@@ -266,13 +266,13 @@ text = "    >   "
 [node name="PanelOutfit" type="HBoxContainer" parent="CanvasLayer/UI/Panels" unique_id=1426632451]
 visible = false
 custom_minimum_size = Vector2(100, 50)
-layout_direction = 2
 layout_mode = 0
 offset_left = 2.0
 offset_top = 655.0
 offset_right = 318.66666
 offset_bottom = 731.0
 scale = Vector2(1.5, 1.5)
+layout_direction = 2
 alignment = 1
 
 [node name="BtnOutfit1" type="Button" parent="CanvasLayer/UI/Panels/PanelOutfit" unique_id=832933028]

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://skill_tree_screen"]
+
+[ext_resource type="Script" path="res://Scenes/SkillTreeScreen.gd" id="1_sktree"]
+
+[node name="SkillTreeScreen" type="Node2D"]
+script = ExtResource("1_sktree")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 460.0
+offset_bottom = 38.0
+text = "Árvore"
+
+[node name="LabelPontos" type="Label" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 460.0
+offset_bottom = 62.0
+text = "Nível 0  •  XP 0/5  •  Pontos: 0"
+
+[node name="TreeCanvas" type="Control" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 65.0
+offset_right = 480.0
+offset_bottom = 720.0
+
+[node name="PanelInfo" type="PanelContainer" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 470.0
+offset_bottom = 680.0
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/UI/PanelInfo"]
+layout_mode = 2
+
+[node name="LabelInfo" type="Label" parent="CanvasLayer/UI/PanelInfo/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 200)
+
+[node name="BtnUpar" type="Button" parent="CanvasLayer/UI/PanelInfo/VBox"]
+layout_mode = 2
+text = "Aprimorar (+1 ponto)"
+
+[node name="BtnFecharInfo" type="Button" parent="CanvasLayer/UI/PanelInfo/VBox"]
+layout_mode = 2
+text = "Fechar"
+
+[node name="BtnVoltar" type="Button" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 730.0
+offset_right = 120.0
+offset_bottom = 760.0
+text = "← Voltar"
